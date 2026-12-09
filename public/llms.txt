@@ -1,0 +1,17 @@
+# SANKET
+
+> Enterprise multi-industry predictive analytics and supply chain optimization SaaS platform.
+
+SANKET helps supply chain directors, demand planners, and analysts across Apparel & Fashion, Consumer Electronics, Pharmaceuticals, Agriculture, and Hardware convert demand volatility into precise inventory and pricing decisions.
+
+## Core Capabilities
+- 5-stage ensembled ML forecasting (Chronos, DeepAR, LightGBM, Temporal Fusion, Conformal Calibration)
+- Zero-shot demand forecasting via 768-dimensional SKU vector embeddings
+- Causal inference & Double-ML price elasticity optimization
+- Multi-echelon safety stock, EOQ, markdown optimization, and RL replenishment
+- Pharma GxP & 21 CFR Part 11 immutable audit ledger and cold-chain telemetry
+- Real-time external WebSocket signals (weather, Google Trends, Reddit, FDA feeds, competitor pricing)
+- Multi-tenant PostgreSQL Row-Level Security (RLS) across 31+ tables and Razorpay billing
+
+## Source Repository
+- https://github.com/Sanket-Project/Sanket-Mark
