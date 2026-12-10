@@ -1,12 +1,44 @@
-@import '@fontsource/syne/700.css';
-@import '@fontsource/syne/800.css';
-@import '@fontsource/space-grotesk/500.css';
-@import '@fontsource/space-grotesk/700.css';
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
+/* ---------------------------------------------------------------------------
+ * Typography — self-hosted variable fonts (font-display: swap via fontsource)
+ *   Display  : Unbounded Variable (wide, geometric, wght 200–900)
+ *   Heading  : Space Grotesk Variable (wght 300–700)
+ *   Body     : Inter Variable (wght 100–900)
+ *   Mono     : JetBrains Mono
+ * ------------------------------------------------------------------------- */
+@import '@fontsource-variable/unbounded/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/inter/wght.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
+@import 'lenis/dist/lenis.css';
+
+/* Metric-matched local fallbacks (measured against the web fonts) so text keeps its
+ * footprint while the variable fonts stream in — removes font-swap layout shift.
+ * Overrides are divided by size-adjust, as the spec applies them after scaling. */
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 127.5%;
+  ascent-override: 78.4%;
+  descent-override: 19.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 105.7%;
+  ascent-override: 91.8%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Courier');
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
 
 @tailwind base;
 @tailwind components;
@@ -19,30 +51,55 @@
   --accent-blue: #3b82f6;
   --accent-teal: #14b8a6;
   --accent-amber: #f59e0b;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  color-scheme: dark;
 }
 
 html {
-  background-color: #04060a;
+  /* Non-static root so framer-motion's useScroll can measure target offsets. */
+  position: relative;
+  /* Reserve the scrollbar lane so locking scroll (intro, modals) never reflows the page. */
+  scrollbar-gutter: stable;
+  background-color: var(--bg-void);
   color: #f8fafc;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #04060a;
+  background-color: var(--bg-void);
   color: #f8fafc;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
   overflow-x: hidden;
 }
 
-/* Custom precision scrollbar */
+/* Custom cursor: hide the native pointer only when the reticle is active,
+   but always keep text affordances on form fields. */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role='tab'],
+html.has-custom-cursor [role='slider'] {
+  cursor: none;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: auto;
+}
+
+/* Precision scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #04060a;
+  background: var(--bg-void);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -54,80 +111,228 @@ body {
   background: rgba(59, 130, 246, 0.5);
 }
 
-/* Fine-grained film/sensor noise texture */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
+@layer components {
+  /* Fine-grained film/sensor noise texture */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    /* Plain alpha (no mix-blend-mode): a full-screen blended layer forces the whole page
+     * to be re-composited every frame, which is costly on mobile GPUs. */
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
 
-/* Subtle architectural coordinate grid */
-.grid-bg {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-}
+  /* Architectural coordinate grid, faded toward the edges */
+  .grid-bg {
+    background-size: 72px 72px;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  }
 
-.glass-panel {
-  background: linear-gradient(155deg, rgba(14, 21, 34, 0.78) 0%, rgba(10, 15, 24, 0.62) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow:
-    0 24px 60px -15px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
-}
+  /* Slow-drifting aurora blobs (transform-only animation → compositor friendly).
+   * A radial mask feathers the edge instead of an 80px blur filter, which would have to
+   * rasterise a huge Gaussian for every blob. */
+  .aurora {
+    position: absolute;
+    border-radius: 9999px;
+    opacity: 0.55;
+    pointer-events: none;
+    will-change: transform;
+    -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+  }
 
-.glass-card {
-  background: linear-gradient(165deg, rgba(16, 24, 39, 0.76) 0%, rgba(8, 12, 20, 0.88) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.13);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-}
+  /* Frosted surface. In-flow panels sit on a near-flat dark canvas, so they skip the
+   * (expensive) backdrop blur; floating layers opt in with .glass-blur. */
+  .glass-panel {
+    background: linear-gradient(155deg, rgba(14, 21, 34, 0.88) 0%, rgba(10, 15, 24, 0.76) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow:
+      0 30px 80px -20px rgba(0, 0, 0, 0.7),
+      0 10px 24px -12px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  }
 
-.text-gradient-sanket {
-  background: linear-gradient(110deg, #f8fafc 0%, #93c5fd 35%, #2dd4bf 70%, #fbbf24 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  .glass-blur {
+    background: linear-gradient(155deg, rgba(14, 21, 34, 0.78) 0%, rgba(10, 15, 24, 0.62) 100%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .glass-card {
+    background: linear-gradient(165deg, rgba(16, 24, 39, 0.8) 0%, rgba(8, 12, 20, 0.9) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.13);
+    box-shadow:
+      0 18px 40px -24px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Cursor-tracked spotlight border. Set --mx / --my (px) on the element. */
+  .spotlight-border {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 0%),
+      var(--spot, rgba(45, 212, 191, 0.75)),
+      transparent 60%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--spot-opacity, 0);
+    transition: opacity 300ms ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .spotlight-border:hover::before,
+  .spotlight-border:focus-within::before {
+    --spot-opacity: 1;
+  }
+
+  .text-gradient-sanket {
+    background: linear-gradient(110deg, #f8fafc 0%, #93c5fd 30%, #2dd4bf 62%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(148, 163, 184, 0.35);
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.24em];
+  }
+
+  /* Masked line used by kinetic text reveals */
+  .split-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .split-unit {
+    display: inline-block;
+  }
+
+  /* Headline glyph rise-in (ProximityText): transition driven, staggered per glyph. */
+  .kinetic-char {
+    transform: translateY(115%);
+    transition: transform 1s var(--ease-out-expo);
+    transition-delay: var(--rise-delay, 0s);
+  }
+  .kinetic-rise[data-play] .kinetic-char {
+    transform: none;
+  }
+
+  /* Marquee pauses on hover/focus so content can be read */
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Range input — gradient-filled track driven by --fill (0–100%) */
+  .range-sanket {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 28px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .range-sanket::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      var(--range-from, #3b82f6) 0%,
+      var(--range-to, #2dd4bf) var(--fill, 50%),
+      rgba(148, 163, 184, 0.18) var(--fill, 50%)
+    );
+  }
+
+  .range-sanket::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.18);
+  }
+
+  .range-sanket::-moz-range-progress {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--range-from, #3b82f6), var(--range-to, #2dd4bf));
+  }
+
+  .range-sanket::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -7px;
+    height: 18px;
+    width: 18px;
+    border-radius: 9999px;
+    background: #f8fafc;
+    border: 4px solid #0a0f18;
+    box-shadow:
+      0 0 0 1px rgba(45, 212, 191, 0.7),
+      0 0 18px rgba(45, 212, 191, 0.45);
+    transition: transform 160ms ease;
+  }
+
+  .range-sanket::-moz-range-thumb {
+    height: 12px;
+    width: 12px;
+    border-radius: 9999px;
+    background: #f8fafc;
+    border: 4px solid #0a0f18;
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.7);
+  }
+
+  .range-sanket:active::-webkit-slider-thumb {
+    transform: scale(1.18);
+  }
+
+  .range-sanket:focus-visible {
+    outline: none;
+  }
+
+  .range-sanket:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 2px #2dd4bf,
+      0 0 0 6px rgba(45, 212, 191, 0.25);
+  }
+
+  /* Ripple micro-interaction */
+  .ripple-wave {
+    position: absolute;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+    animation: ripple-expand 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle glitch hover / periodic micro-shift */
-@keyframes glitch-shift {
-  0%,
-  92%,
-  100% {
-    transform: translate(0, 0);
-    text-shadow: none;
-  }
-  93% {
-    transform: translate(-1.5px, 0.5px);
-    text-shadow: 2px 0 rgba(59, 130, 246, 0.65), -2px 0 rgba(245, 158, 11, 0.55);
-  }
-  95% {
-    transform: translate(1.5px, -0.5px);
-    text-shadow: -2px 0 rgba(20, 184, 166, 0.7), 2px 0 rgba(59, 130, 246, 0.6);
-  }
-  97% {
-    transform: translate(0, 0);
-    text-shadow: none;
-  }
-}
-
-.glitch-hover:hover {
-  animation: glitch-shift 0.9s steps(2, end) infinite;
-}
-
-/* Ripple micro-interaction */
 @keyframes ripple-expand {
   0% {
     transform: scale(0);
@@ -139,12 +344,70 @@ body {
   }
 }
 
-.ripple-wave {
-  position: absolute;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.35);
-  pointer-events: none;
-  animation: ripple-expand 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Draw-on stroke used by SVG signature charts */
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: var(--len, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.flow-dash {
+  animation: dash-flow 1.6s linear infinite;
+}
+
+@keyframes blip {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.blip {
+  animation: blip 2.4s ease-in-out infinite;
+}
+
+@keyframes scan-y {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(260%);
+  }
+}
+
+@keyframes scan-x {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(420%);
+  }
+}
+
+.scan-y {
+  animation: scan-y 1.8s var(--ease-in-out-quart) infinite;
+}
+
+.scan-x {
+  animation: scan-x 1.4s linear infinite;
+}
+
+.draw-on {
+  stroke-dasharray: var(--len, 1200);
+  stroke-dashoffset: var(--len, 1200);
+  animation: draw-stroke 1.4s var(--ease-out-expo) forwards;
 }
 
 /* Accessible focus outlines */
@@ -158,7 +421,7 @@ body {
   position: fixed;
   top: -100px;
   left: 16px;
-  z-index: 100;
+  z-index: 120;
   padding: 10px 18px;
   background: #0e1522;
   color: #f8fafc;
@@ -178,16 +441,43 @@ body {
     scroll-behavior: auto;
   }
 
+  .kinetic-char {
+    transform: none;
+    transition: none;
+  }
+
   .animate-marquee-scroll,
+  .animate-marquee-reverse,
   .animate-float-slow,
   .animate-pulse-ring,
-  .glitch-hover:hover {
+  .animate-aurora-drift,
+  .animate-radar-sweep,
+  .animate-ping,
+  .animate-spin,
+  .animate-pulse,
+  .flow-dash,
+  .blip,
+  .scan-x,
+  .scan-y,
+  .animate-blink-caret {
     animation: none !important;
+  }
+
+  .draw-on {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .noise-overlay,
+  .aurora {
+    display: none;
   }
 }

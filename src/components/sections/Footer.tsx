@@ -1,218 +1,249 @@
 import { type FormEvent, useState } from 'react';
-import { ArrowRight, CheckCircle2, Github, Shield } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowUp, ArrowUpRight, CheckCircle2, Github, Shield } from 'lucide-react';
+import { MagneticButton } from '@/components/ui/MagneticButton';
+import { SanketMark } from '@/components/ui/SanketMark';
+import { useSmoothScroll } from '@/providers/SmoothScrollProvider';
+import type { PlanId } from '@/data/sanketData';
 import { cn } from '@/utils/cn';
 
 interface FooterProps {
   onSoundCue: () => void;
   onOpenLegal: (doc: 'privacy' | 'terms' | 'gxp') => void;
+  onOpenBetaModal: (plan?: PlanId) => void;
 }
 
-export function Footer({ onSoundCue, onOpenLegal }: FooterProps) {
+const PLATFORM_LINKS = [
+  { label: 'Chaos → Clarity', href: '#problem-solution' },
+  { label: 'Platform capabilities', href: '#features' },
+  { label: 'Forecast lab', href: '#sandbox' },
+  { label: 'Five verticals', href: '#verticals' },
+  { label: '5-stage ML pipeline', href: '#pipeline' },
+  { label: 'Pricing', href: '#pricing' },
+];
+
+const LEGAL_LINKS: Array<{ label: string; doc: 'privacy' | 'terms' | 'gxp' }> = [
+  { label: '21 CFR Part 11 brief', doc: 'gxp' },
+  { label: 'Privacy & RLS policy', doc: 'privacy' },
+  { label: 'Beta terms of service', doc: 'terms' },
+];
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Closing act: a final CTA band, link columns with legal docs + newsletter,
+ * and an oversized outlined wordmark that fills with gradient as it enters.
+ */
+export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps) {
+  const prefersReduced = useReducedMotion();
+  const { scrollTo } = useSmoothScroll();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'error' | 'subscribed'>('idle');
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     onSoundCue();
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setStatus('error');
       return;
     }
+    // Simulated subscription — nothing leaves the browser on this marketing build.
     setStatus('subscribed');
     setEmail('');
   };
 
   return (
-    <footer className="relative border-t border-slate-800/80 bg-[#030508] pt-16 pb-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Brand & Story */}
-          <div className="lg:col-span-5">
-            <a href="#hero" className="inline-flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-obsidian">
-                <svg viewBox="0 0 64 64" className="h-6 w-6" fill="none" aria-hidden="true">
-                  <path
-                    d="M44 19.5C44 16.46 41.54 14 38.5 14H24.5C19.81 14 16 17.81 16 22.5C16 27.19 19.81 31 24.5 31H39.5C44.19 31 48 34.81 48 39.5C48 44.19 44.19 48 39.5 48H25.5C22.46 48 20 45.54 20 42.5"
-                    stroke="#2DD4BF"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <span className="font-display text-lg font-extrabold tracking-wider text-white">
-                SANKET
-              </span>
-            </a>
-
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-              From volatile demand to precise supply chain decisions — SANKET turns uncertainty into
-              a competitive advantage. Built with 5-stage ensembled ML, causal inference, and
-              PostgreSQL RLS security.
+    <footer className="relative overflow-hidden border-t border-white/5 bg-[#030508]">
+      {/* Closing CTA */}
+      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-24 sm:px-6 lg:px-8">
+        <div
+          className="aurora pointer-events-none absolute left-1/2 top-10 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-electric/25 via-teal/20 to-amber/15"
+          aria-hidden="true"
+        />
+        <div className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-teal-bright">Next shipment</p>
+            <h2 className="mt-4 font-display text-[2.2rem] font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
+              Turn volatile demand into <span className="text-gradient-sanket">precise decisions.</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
+              Join the operational beta. Bring one vertical and a year of history — get calibrated
+              P10/P50/P90 forecasts and replenishment directives inside two weeks.
             </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <MagneticButton type="button" size="lg" onSoundCue={onSoundCue} onClick={() => onOpenBetaModal('scale')} cursorTag="LAUNCH">
+              Request beta access
+              <ArrowUpRight className="h-4 w-4" />
+            </MagneticButton>
+            <MagneticButton
+              type="button"
+              size="lg"
+              variant="secondary"
+              onSoundCue={onSoundCue}
+              onClick={() => scrollTo('#sandbox')}
+              cursorTag="TRY"
+            >
+              Run a forecast
+            </MagneticButton>
+          </div>
+        </div>
+      </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 border-t border-white/5 pt-14 lg:grid-cols-12">
+          {/* Brand */}
+          <div className="lg:col-span-4">
+            <a href="#hero" className="inline-flex items-center gap-2.5" aria-label="SANKET — back to top">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-obsidian">
+                <SanketMark className="h-6 w-6" />
+              </span>
+              <span className="font-display text-lg font-bold tracking-[0.18em] text-white">SANKET</span>
+            </a>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+              Predictive supply chain intelligence for apparel, electronics, pharma, agriculture and
+              hardware — ensembled ML, zero-shot Chronos and PostgreSQL row-level security.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <a
                 href="https://github.com/Sanket-Project/Sanket-Mark"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => onSoundCue()}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-obsidian px-3.5 py-2 font-mono text-xs text-slate-200 transition-colors hover:border-slate-600 hover:text-white"
+                onClick={onSoundCue}
+                data-cursor="GITHUB"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-obsidian px-4 py-2 font-mono text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-white"
               >
                 <Github className="h-4 w-4" />
                 Sanket-Project/Sanket-Mark
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-teal/25 bg-teal/5 px-3 py-2 font-mono text-[11px] text-teal-bright">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/25 bg-teal/5 px-3 py-2 font-mono text-[11px] text-teal-bright">
                 <Shield className="h-3.5 w-3.5" />
-                Operational Beta v2.4
+                Beta v2.4
               </span>
             </div>
           </div>
 
-          {/* Navigation Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-3">
+          {/* Link columns */}
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-4">
             <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
-                Platform
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-                <li>
-                  <a href="#problem-solution" className="hover:text-white">
-                    Chaos vs. Clarity
-                  </a>
-                </li>
-                <li>
-                  <a href="#features" className="hover:text-white">
-                    Architecture Bento
-                  </a>
-                </li>
-                <li>
-                  <a href="#sandbox" className="hover:text-white">
-                    Forecast Sandbox
-                  </a>
-                </li>
-                <li>
-                  <a href="#verticals" className="hover:text-white">
-                    5 Industry Verticals
-                  </a>
-                </li>
-                <li>
-                  <a href="#pipeline" className="hover:text-white">
-                    5-Stage ML Pipeline
-                  </a>
-                </li>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">Platform</h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {PLATFORM_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-white">
+                      <span className="h-px w-0 bg-teal-bright transition-all duration-300 group-hover:w-3" />
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
-
             <div>
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
-                Governance &amp; Legal
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSoundCue();
-                      onOpenLegal('gxp');
-                    }}
-                    className="text-left hover:text-white"
-                  >
-                    21 CFR Part 11 Brief
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSoundCue();
-                      onOpenLegal('privacy');
-                    }}
-                    className="text-left hover:text-white"
-                  >
-                    Privacy &amp; RLS Policy
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSoundCue();
-                      onOpenLegal('terms');
-                    }}
-                    className="text-left hover:text-white"
-                  >
-                    Terms of Beta Service
-                  </button>
-                </li>
-                <li>
-                  <a href="#pricing" className="hover:text-white">
-                    Razorpay Billing
-                  </a>
-                </li>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">Governance</h3>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {LEGAL_LINKS.map((l) => (
+                  <li key={l.doc}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSoundCue();
+                        onOpenLegal(l.doc);
+                      }}
+                      className="group inline-flex items-center gap-1.5 text-left text-slate-400 transition-colors hover:text-white"
+                    >
+                      <span className="h-px w-0 bg-teal-bright transition-all duration-300 group-hover:w-3" />
+                      {l.label}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
-          </div>
+          </nav>
 
-          {/* Newsletter Signup */}
+          {/* Newsletter */}
           <div className="lg:col-span-4">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Engineering &amp; Release Dispatch
-            </h3>
-            <p className="mt-3 text-sm text-slate-400">
-              Monthly notes on Chronos benchmarks, causal elasticity models, and new connector
-              releases. Zero spam.
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">Release dispatch</h3>
+            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+              Monthly notes on Chronos benchmarks, elasticity models and new connectors. No spam.
             </p>
-
-            <form onSubmit={handleSubmit} className="mt-4 space-y-2.5" noValidate>
+            <form onSubmit={handleSubmit} className="mt-4" noValidate>
               <label htmlFor="newsletter-email" className="sr-only">
                 Work email address
               </label>
-              <div className="flex gap-2">
+              <div
+                className={cn(
+                  'flex items-center gap-2 rounded-full border bg-obsidian p-1.5 pl-4 transition-colors focus-within:border-teal',
+                  status === 'error' ? 'border-amber' : 'border-white/10'
+                )}
+              >
                 <input
                   id="newsletter-email"
                   type="email"
+                  autoComplete="email"
                   value={email}
+                  aria-invalid={status === 'error'}
+                  aria-describedby={status !== 'idle' ? 'newsletter-status' : undefined}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     if (status !== 'idle') setStatus('idle');
                   }}
-                  placeholder="director@enterprise.com"
-                  className={cn(
-                    'w-full rounded-xl border bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none',
-                    status === 'error'
-                      ? 'border-amber focus:border-amber'
-                      : 'border-slate-800 focus:border-teal'
-                  )}
+                  placeholder="you@company.com"
+                  className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-600"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
                 >
                   Join
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
-              {status === 'error' ? (
-                <p role="alert" className="font-mono text-xs text-amber-bright">
-                  Please enter a valid work email address.
-                </p>
-              ) : null}
-              {status === 'subscribed' ? (
-                <p role="status" className="inline-flex items-center gap-1.5 font-mono text-xs text-teal-bright">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  Subscribed to SANKET release dispatches.
-                </p>
-              ) : null}
+              <div id="newsletter-status" aria-live="polite" className="mt-2 min-h-[1.25rem]">
+                {status === 'error' ? (
+                  <p className="font-mono text-xs text-amber-bright">Please enter a valid work email.</p>
+                ) : null}
+                {status === 'subscribed' ? (
+                  <p className="inline-flex items-center gap-1.5 font-mono text-xs text-teal-bright">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    You’re on the list (demo — nothing was sent).
+                  </p>
+                ) : null}
+              </div>
             </form>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>© {new Date().getFullYear()} SANKET Predictive Systems. Operational Beta Release.</p>
-          <p className="font-mono text-[11px] text-slate-400">
-            Multi-Tenant PostgreSQL RLS • Conformal P10/P50/P90 • WCAG 2.1 AA
-          </p>
+        {/* Bottom bar */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/5 py-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} SANKET Predictive Systems · Operational beta</p>
+          <p className="font-mono text-[11px]">Multi-tenant RLS · Conformal P10/P50/P90 · WCAG 2.1 AA</p>
+          <button
+            type="button"
+            onClick={() => {
+              onSoundCue();
+              scrollTo(0);
+            }}
+            data-cursor="TOP"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+          >
+            BACK TO TOP
+            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+          </button>
         </div>
+      </div>
+
+      {/* Oversized wordmark */}
+      <div className="relative select-none overflow-hidden" aria-hidden="true">
+        <motion.p
+          initial={prefersReduced ? false : { y: '35%', opacity: 0 }}
+          whileInView={{ y: '0%', opacity: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1.2, ease: EASE }}
+          className="text-outline -mb-[0.18em] whitespace-nowrap text-center font-display text-[18.5vw] font-bold leading-none tracking-[-0.04em]"
+        >
+          SANKET
+        </motion.p>
       </div>
     </footer>
   );

@@ -2,66 +2,145 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#04060A" />
-    <title>SANKET — Predict. Optimize. Deliver. | Enterprise Predictive Supply Chain SaaS</title>
+    <meta name="color-scheme" content="dark" />
+    <title>SANKET — Predict. Optimize. Deliver. | Predictive Supply Chain Intelligence</title>
     <meta
       name="description"
-      content="From volatile demand to precise supply chain decisions. SANKET unifies 5-stage ensembled ML forecasting, zero-shot prediction, causal price elasticity, RL replenishment, and 21 CFR Part 11 GxP compliance across five industries."
+      content="From volatile demand to precise supply chain decisions. SANKET combines 5-stage ensembled ML forecasting, zero-shot Chronos, multi-echelon optimization and 21 CFR Part 11 GxP compliance across five industries."
     />
-    <meta
-      name="keywords"
-      content="SANKET, predictive supply chain, demand forecasting, Chronos, DeepAR, LightGBM, multi-echelon optimization, 21 CFR Part 11, GxP cold chain, causal price elasticity, PostgreSQL RLS"
-    />
-    <meta name="author" content="SANKET Systems" />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="SANKET Predictive Systems" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Icons & PWA manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SANKET" />
-    <meta property="og:title" content="SANKET — Enterprise Predictive Analytics &amp; Supply Chain Intelligence" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="SANKET — Predict. Optimize. Deliver." />
     <meta
       property="og:description"
-      content="Turn supply chain uncertainty into a competitive advantage with 5-stage ensembled ML, real-time external signals, and regulatory-grade telemetry."
+      content="Turn volatile demand into precise supply chain decisions with ensembled ML, zero-shot forecasting, live external signals and regulatory-grade audit trails."
     />
-    <meta property="og:image" content="/og-preview.svg" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="SANKET wordmark with the headline Predict. Optimize. Deliver. beside a globe of connected supply-chain lanes."
+    />
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SANKET — Predict. Optimize. Deliver." />
     <meta
       name="twitter:description"
-      content="5-stage ensembled ML forecasting, causal elasticity, and multi-echelon optimization across Apparel, Electronics, Pharma, Agriculture &amp; Hardware."
+      content="Ensembled ML forecasting, causal elasticity and multi-echelon optimization for apparel, electronics, pharma, agriculture and hardware."
     />
-    <meta name="twitter:image" content="/og-preview.svg" />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="SANKET wordmark with the headline Predict. Optimize. Deliver. beside a globe of connected supply-chain lanes."
+    />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Structured Data -->
+    <!-- Structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "SANKET",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "description": "Enterprise multi-industry predictive analytics and supply chain optimization SaaS platform featuring 5-stage ensembled ML forecasting, zero-shot demand prediction, causal elasticity, RL replenishment, and 21 CFR Part 11 GxP compliance.",
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "USD",
-          "lowPrice": "490",
-          "highPrice": "3490"
-        },
-        "creator": {
-          "@type": "Organization",
-          "name": "SANKET",
-          "url": "https://github.com/Sanket-Project/Sanket-Mark"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "SANKET Predictive Systems",
+            "url": "__SITE_URL__/",
+            "logo": "__SITE_URL__/icon-512.png",
+            "sameAs": ["https://github.com/Sanket-Project/Sanket-Mark"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "SANKET",
+            "inLanguage": "en",
+            "publisher": { "@id": "__SITE_URL__/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "__SITE_URL__/#software",
+            "name": "SANKET",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Supply chain demand forecasting",
+            "operatingSystem": "Web",
+            "url": "__SITE_URL__/",
+            "image": "__SITE_URL__/og-image.png",
+            "description": "Multi-industry predictive analytics and supply chain optimization: 5-stage ensembled ML forecasting with P10/P50/P90 intervals, zero-shot Chronos for cold-start SKUs, EOQ, markdown and multi-echelon optimization, multi-tenant PostgreSQL RLS and 21 CFR Part 11 audit trails.",
+            "featureList": [
+              "5-stage ensembled ML forecasting",
+              "Zero-shot Chronos forecasting for new SKUs",
+              "Real-time external signal ingestion",
+              "EOQ, markdown and multi-echelon optimization",
+              "Multi-tenant PostgreSQL row-level security",
+              "GxP / 21 CFR Part 11 compliance"
+            ],
+            "publisher": { "@id": "__SITE_URL__/#organization" },
+            "offers": [
+              { "@type": "Offer", "name": "Growth", "price": "490", "priceCurrency": "USD", "category": "subscription" },
+              { "@type": "Offer", "name": "Scale", "price": "1490", "priceCurrency": "USD", "category": "subscription" },
+              { "@type": "Offer", "name": "Enterprise", "price": "3490", "priceCurrency": "USD", "category": "subscription" }
+            ]
+          }
+        ]
       }
     </script>
   </head>
   <body class="bg-[#04060A] text-[#F8FAFC] antialiased selection:bg-electric/30 selection:text-white">
-    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 44rem; margin: 0 auto; padding: 4rem 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1>SANKET — Predict. Optimize. Deliver.</h1>
+        <p>From volatile demand to precise supply chain decisions.</p>
+        <p>
+          SANKET is a predictive analytics and supply chain platform for apparel, consumer electronics,
+          pharmaceuticals, agriculture and hardware. It combines 5-stage ensembled ML forecasting with
+          P10/P50/P90 intervals, zero-shot Chronos for new SKUs, live external signals, EOQ, markdown and
+          multi-echelon optimization, multi-tenant PostgreSQL row-level security and 21 CFR Part 11 audit
+          trails.
+        </p>
+        <p>Plans: Growth, Scale and Enterprise. Enable JavaScript for the interactive forecast lab.</p>
+        <p><a href="https://github.com/Sanket-Project/Sanket-Mark">Source on GitHub</a></p>
+      </main>
+    </noscript>
+    <div id="root">
+      <!-- Static boot frame: mirrors the preloader's first frame so the first paint happens
+           before any JavaScript runs. React replaces it on mount. -->
+      <div
+        aria-hidden="true"
+        class="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-void px-6 py-8 sm:px-12 sm:py-10"
+      >
+        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.24em] text-slate-400">
+          <span>Sanket // Predictive Supply Chain</span>
+          <span class="hidden sm:inline">Operational Beta</span>
+        </div>
+        <div></div>
+        <div>
+          <span class="block font-display text-6xl font-extralight leading-none text-white sm:text-8xl">000</span>
+          <div class="mt-5 h-px w-full bg-slate-800"></div>
+          <p
+            class="mt-3 h-4 overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[11px] uppercase leading-4 tracking-[0.2em] text-teal-bright"
+          >
+            Ingesting 7 external signal streams
+          </p>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

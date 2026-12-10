@@ -1,81 +1,82 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { animate, useInView } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { cn } from '@/utils/cn';
 
 interface AnimatedCounterProps {
   value: number;
+  prefix?: string;
   suffix?: string;
   decimals?: number;
+  duration?: number;
+  className?: string;
+  /** Use locale grouping (1,234). */
+  grouped?: boolean;
+  /** Tabular digits — use only where numbers align in columns, not on hero figures. */
+  tabular?: boolean;
+  /** Locale for digit grouping (e.g. 'en-IN' for lakh grouping). */
+  locale?: string;
 }
 
-export function AnimatedCounter({ value, suffix = '', decimals = 0 }: AnimatedCounterProps) {
+function format(v: number, decimals: number, grouped: boolean, locale = 'en-US') {
+  return grouped
+    ? v.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    : v.toFixed(decimals);
+}
+
+/**
+ * Counts up from zero the first time it scrolls into view (expo ease) and tweens
+ * smoothly between later value changes. Writes textContent directly — no re-renders.
+ * The final value is always present in the DOM for assistive tech and no-JS crawlers.
+ */
+export function AnimatedCounter({
+  value,
+  prefix = '',
+  suffix = '',
+  decimals = 0,
+  duration = 1.6,
+  className,
+  grouped = true,
+  tabular = false,
+  locale = 'en-US',
+}: AnimatedCounterProps) {
   const prefersReduced = useReducedMotion();
-  const [displayValue, setDisplayValue] = useState(prefersReduced ? value : 0);
   const ref = useRef<HTMLSpanElement>(null);
-  const startedRef = useRef(false);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const shown = useRef<number | null>(null);
 
   useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const write = (v: number) => {
+      node.textContent = `${prefix}${format(v, decimals, grouped, locale)}${suffix}`;
+    };
+
     if (prefersReduced) {
-      setDisplayValue(value);
+      write(value);
+      shown.current = value;
+      return;
+    }
+    if (!inView) {
+      if (shown.current === null) write(0);
       return;
     }
 
-    const node = ref.current;
-    if (!node) return;
-
-    const startAnimation = () => {
-      if (startedRef.current) return;
-      startedRef.current = true;
-      const duration = 950;
-      const start = performance.now();
-
-      const tick = (now: number) => {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        setDisplayValue(value * eased);
-        if (progress < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          setDisplayValue(value);
-        }
-      };
-
-      requestAnimationFrame(tick);
-    };
-
-    const checkPosition = () => {
-      const rect = node.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.96) {
-        startAnimation();
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          startAnimation();
-          observer.disconnect();
-        }
+    const from = shown.current ?? 0;
+    const controls = animate(from, value, {
+      duration: shown.current === null ? duration : 0.6,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => {
+        shown.current = v;
+        write(v);
       },
-      { threshold: 0.01 }
-    );
-
-    observer.observe(node);
-    window.addEventListener('scroll', checkPosition, { passive: true });
-    checkPosition();
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', checkPosition);
-    };
-  }, [value, prefersReduced]);
-
-  const formatted = decimals > 0 ? displayValue.toFixed(decimals) : Math.round(displayValue).toString();
+    });
+    return () => controls.stop();
+  }, [value, inView, prefersReduced, prefix, suffix, decimals, duration, grouped, locale]);
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {formatted}
-      {suffix}
+    <span ref={ref} className={cn(tabular && 'tabular-nums', className)}>
+      {`${prefix}${format(value, decimals, grouped, locale)}${suffix}`}
     </span>
   );
 }

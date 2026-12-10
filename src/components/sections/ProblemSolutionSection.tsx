@@ -1,271 +1,227 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { AlertTriangle, CheckCircle2, Layers, SplitSquareHorizontal } from 'lucide-react';
+import { type KeyboardEvent, type PointerEvent, useCallback, useRef } from 'react';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { ArrowRight, GripVertical } from 'lucide-react';
+import { SectionHeader } from '@/components/ui/SectionHeader';
+import { Reveal, RevealItem } from '@/components/ui/Reveal';
+import { ChaosClarityCanvas } from '@/components/visuals/ChaosClarityCanvas';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { cn } from '@/utils/cn';
 
-type CompareMode = 'split' | 'chaos' | 'clarity';
-
-const CHAOS_POINTS = [
+const SHIFTS = [
   {
-    title: 'Disconnected ERP & CSV Silos',
-    detail: 'Weekly spreadsheet reconciliations lag behind real demand shifts by 10–14 days.',
-    tag: '+38% Bullwhip Error',
+    from: 'Disconnected ERP & CSV silos',
+    fromDetail: 'Weekly spreadsheet reconciliation lags real demand by 10–14 days.',
+    fromTag: '+38% bullwhip error',
+    to: 'One RLS-isolated signal fabric',
+    toDetail: '31+ tenant-scoped tables fuse POS, ERP, weather, Trends, Reddit & FDA feeds in 42 ms.',
+    toTag: 'Single source of truth',
   },
   {
-    title: 'Zero-History SKU Blindness',
-    detail: 'New seasonal launches and hardware SKUs rely on planner guesswork instead of vectors.',
-    tag: 'Cold-Start Stockouts',
+    from: 'Zero-history SKU blindness',
+    fromDetail: 'New launches run on planner guesswork until week-one sales arrive.',
+    fromTag: 'Cold-start stockouts',
+    to: 'Zero-shot Chronos priors',
+    toDetail: '768-dim embeddings give unreleased SKUs a calibrated forecast on day one.',
+    toTag: '89% cold-start accuracy',
   },
   {
-    title: 'Blind Blanket Markdowns',
-    detail: 'Reactive end-of-season clearance erodes margin without isolating price elasticity.',
-    tag: '-24% Margin Leak',
+    from: 'Blanket end-of-season markdowns',
+    fromDetail: 'Reactive clearance erodes margin without isolating real price elasticity.',
+    fromTag: '-24% margin leak',
+    to: 'Causal markdown ladders',
+    toDetail: 'Double-ML isolates true discount lift; RL balances safety stock & EOQ across hubs.',
+    toTag: '+14.2% net margin',
   },
   {
-    title: 'Manual Cold-Chain Audits',
-    detail: 'Fragmented thermal logs fail 21 CFR Part 11 scrutiny during FDA & QA batch inspections.',
-    tag: 'GxP Compliance Risk',
-  },
-];
-
-const CLARITY_POINTS = [
-  {
-    title: 'Unified PostgreSQL RLS & WebSocket Bus',
-    detail: '31+ tenant-isolated tables fuse POS, ERP, weather, Trends, Reddit & FDA feeds in 42ms.',
-    tag: 'Single Source of Truth',
-  },
-  {
-    title: '768-Dim Zero-Shot Ensemble',
-    detail: 'Chronos + DeepAR + LightGBM predict day-one velocity for unreleased SKUs immediately.',
-    tag: '89%+ Cold-Start Accuracy',
-  },
-  {
-    title: 'Causal Elasticity & RL Replenishment',
-    detail: 'Double-ML separates true discount lift while RL balances safety stock and EOQ across hubs.',
-    tag: '+14.2% Net Margin Lift',
-  },
-  {
-    title: 'Immutable 21 CFR Part 11 Ledger',
-    detail: 'SHA-256 chained audit logs, signed batch releases, and 2°C–8°C excursion prevention.',
-    tag: '100% Audit Ready',
+    from: 'Manual cold-chain audits',
+    fromDetail: 'Fragmented thermal logs fail 21 CFR Part 11 scrutiny at inspection time.',
+    fromTag: 'GxP compliance risk',
+    to: 'Hash-chained Part 11 ledger',
+    toDetail: 'E-signed batch releases and 2–8 °C excursion alerts hours before they happen.',
+    toTag: '100% audit ready',
   },
 ];
 
 export function ProblemSolutionSection({ onSoundCue }: { onSoundCue: () => void }) {
   const prefersReduced = useReducedMotion();
-  const [mode, setMode] = useState<CompareMode>('split');
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const splitRef = useRef(0.62);
+  const userControlled = useRef(false);
+  const dragging = useRef(false);
+  const dividerRef = useRef<HTMLDivElement>(null);
+  const handleRef = useRef<HTMLDivElement>(null);
 
-  const handleMode = (next: CompareMode) => {
-    onSoundCue();
-    setMode(next);
+  // Divider updates bypass React: write the DOM + ARIA directly (runs on every scroll tick).
+  const setSplit = useCallback((v: number) => {
+    const clamped = Math.max(0.04, Math.min(0.96, v));
+    splitRef.current = clamped;
+    if (dividerRef.current) dividerRef.current.style.left = `${clamped * 100}%`;
+    const pct = Math.round(clamped * 100);
+    handleRef.current?.setAttribute('aria-valuenow', String(pct));
+    handleRef.current?.setAttribute('aria-valuetext', `${pct}% legacy view, ${100 - pct}% SANKET view`);
+  }, []);
+
+  // Until the visitor grabs the divider, scrolling sweeps it from chaos to clarity.
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start 85%', 'end 25%'] });
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    if (userControlled.current || prefersReduced) return;
+    setSplit(0.86 - v * 0.62);
+  });
+
+  const updateFromPointer = (clientX: number) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setSplit((clientX - rect.left) / rect.width);
   };
 
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    userControlled.current = true;
+    dragging.current = true;
+    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    updateFromPointer(e.clientX);
+    onSoundCue();
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragging.current) updateFromPointer(e.clientX);
+  };
+  const onPointerUp = () => {
+    dragging.current = false;
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 0.1 : 0.04;
+    let next: number | null = null;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = splitRef.current - step;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = splitRef.current + step;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = 1;
+    if (next !== null) {
+      e.preventDefault();
+      userControlled.current = true;
+      setSplit(next);
+    }
+  };
+
+  const initialPct = Math.round(splitRef.current * 100);
+
   return (
-    <section id="problem-solution" className="relative py-20 sm:py-24">
+    <section
+      ref={sectionRef}
+      id="problem-solution"
+      aria-labelledby="problem-solution-title"
+      className="relative py-24 sm:py-32"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-amber-bright">
-              01 // THE PARADIGM SHIFT
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Supply chains are chaotic. Your decisions shouldn’t be.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              Legacy demand planning breaks when weather shifts, viral social spikes hit, or cold-chain
-              lanes drift. Compare reactive spreadsheets against SANKET’s probabilistic operating core.
-            </p>
+        <SectionHeader
+          id="problem-solution-title"
+          index="01"
+          eyebrow="The paradigm shift"
+          title="Supply chains are chaotic. Your decisions shouldn’t be."
+          accent="amber"
+          description={
+            <>
+              Legacy planning amplifies every wobble upstream — the bullwhip effect. Drag the divider
+              (or just keep scrolling) to watch SANKET turn that noise into a calibrated, actionable
+              band.
+            </>
+          }
+        />
+
+        {/* Interactive split stage */}
+        <div
+          ref={stageRef}
+          className="relative mt-14 h-[380px] select-none overflow-hidden rounded-[28px] border border-slate-800/80 bg-obsidian/60 sm:h-[460px]"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          data-cursor="DRAG"
+          style={{ touchAction: 'pan-y' }}
+        >
+          <ChaosClarityCanvas splitRef={splitRef} className="absolute inset-0 h-full w-full" />
+          <p className="sr-only">
+            Animated comparison. Left: four supply-chain echelons whose order swings grow larger
+            upstream, triggering stockouts and overstock. Right: SANKET’s calibrated P10 to P90
+            forecast band with actual demand landing inside it.
+          </p>
+
+          {/* Corner labels */}
+          <div className="pointer-events-none absolute left-4 top-4 sm:left-6 sm:top-6">
+            <p className="font-mono text-[10px] tracking-[0.22em] text-amber-bright">LEGACY STACK</p>
+            <p className="mt-1 font-heading text-lg font-semibold text-white sm:text-2xl">Bullwhip chaos</p>
+            <p className="mt-1 font-mono text-[11px] text-slate-300">MAPE 28–42% · static point forecasts</p>
+          </div>
+          <div className="pointer-events-none absolute right-4 top-4 text-right sm:right-6 sm:top-6">
+            <p className="font-mono text-[10px] tracking-[0.22em] text-teal-bright">SANKET CORE</p>
+            <p className="mt-1 font-heading text-lg font-semibold text-white sm:text-2xl">Calibrated clarity</p>
+            <p className="mt-1 font-mono text-[11px] text-slate-300">94.2% conformal coverage · P10/P50/P90</p>
+          </div>
+          <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-4 font-mono text-[10px] text-slate-300 sm:flex sm:left-6">
+            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-red-400" /> Factory orders</span>
+            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-amber-200/70" /> Retail demand</span>
+          </div>
+          <div className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-4 font-mono text-[10px] text-slate-300 sm:flex sm:right-6">
+            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-teal-bright" /> P50 forecast</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-4 rounded-sm bg-teal/25" /> P10–P90</span>
+            <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-slate-200" /> Actuals</span>
           </div>
 
-          {/* Interactive View Switcher */}
+          {/* Divider + accessible slider handle */}
           <div
-            role="group"
-            aria-label="Comparison view mode"
-            className="inline-flex w-fit items-center gap-1 rounded-xl border border-slate-800 bg-obsidian p-1"
+            ref={dividerRef}
+            className="absolute inset-y-0 z-10 w-px bg-gradient-to-b from-transparent via-white/80 to-transparent"
+            style={{ left: `${initialPct}%` }}
           >
-            {(
-              [
-                { id: 'split', label: 'Split View', icon: SplitSquareHorizontal },
-                { id: 'chaos', label: 'Legacy Chaos', icon: AlertTriangle },
-                { id: 'clarity', label: 'SANKET Clarity', icon: Layers },
-              ] as const
-            ).map((btn) => {
-              const Icon = btn.icon;
-              const active = mode === btn.id;
-              return (
-                <button
-                  key={btn.id}
-                  type="button"
-                  onClick={() => handleMode(btn.id)}
-                  className={cn(
-                    'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-medium transition-all',
-                    active
-                      ? 'bg-slate-800 text-white shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200'
-                  )}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {btn.label}
-                </button>
-              );
-            })}
+            <div
+              ref={handleRef}
+              role="slider"
+              tabIndex={0}
+              aria-label="Compare legacy chaos with SANKET clarity"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={initialPct}
+              aria-valuetext={`${initialPct}% legacy view, ${100 - initialPct}% SANKET view`}
+              onKeyDown={onKeyDown}
+              className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-void/80 text-white shadow-[0_0_40px_rgba(45,212,191,0.35)] backdrop-blur-md transition-transform hover:scale-110"
+            >
+              <GripVertical className="h-5 w-5" />
+            </div>
           </div>
         </div>
 
-        {/* Split Comparison Grid */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {/* Chaos Panel */}
-          {mode !== 'clarity' ? (
-            <motion.div
-              layout={!prefersReduced}
-              initial={prefersReduced ? false : { opacity: 0.9, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.4 }}
-              className={cn(
-                'relative overflow-hidden rounded-3xl border border-amber/25 bg-gradient-to-b from-[#16100C]/90 to-[#090709] p-6 sm:p-8',
-                mode === 'chaos' && 'lg:col-span-2'
-              )}
+        {/* Before → after ledger */}
+        <Reveal stagger={0.1} className="mt-14 divide-y divide-slate-800/80 border-y border-slate-800/80">
+          {SHIFTS.map((row, i) => (
+            <RevealItem
+              key={row.from}
+              className="group grid gap-6 py-7 md:grid-cols-[3rem_1fr_auto_1fr] md:items-start md:gap-8"
             >
-              <div className="flex items-center justify-between border-b border-amber/15 pb-5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber/35 bg-amber/10 text-amber-bright">
-                    <AlertTriangle className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-heading text-xl font-bold text-white">
-                      Fragmented Legacy Stack
-                    </h3>
-                    <p className="font-mono text-xs text-amber-bright">
-                      STATIC POINT FORECASTS · DELAYED SIGNALS
-                    </p>
-                  </div>
-                </div>
-                <span className="hidden rounded-full border border-amber/30 bg-amber/10 px-3 py-1 font-mono text-[11px] text-amber-bright sm:inline-block">
-                  MAPE 28–42%
+              <span className="font-mono text-xs text-slate-400">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <span className="inline-block rounded-full border border-amber/30 bg-amber/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-bright">
+                  {row.fromTag}
                 </span>
+                <h3 className="mt-3 font-heading text-lg font-semibold text-slate-300 line-through decoration-amber/50 decoration-1">
+                  {row.from}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{row.fromDetail}</p>
               </div>
-
-              {/* Volatile Signal SVG */}
-              <div className="my-6 rounded-2xl border border-amber/15 bg-void/65 p-4">
-                <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-slate-400">
-                  <span>UNHEDGED DEMAND VS. SAFETY STOCK</span>
-                  <span className="text-amber-bright">STOCKOUT / OVERSTOCK SWING</span>
-                </div>
-                <svg viewBox="0 0 420 90" className="h-20 w-full" fill="none" aria-hidden="true">
-                  <path
-                    d="M0 64 L38 22 L76 76 L118 14 L156 80 L204 28 L244 74 L288 18 L334 78 L378 30 L420 58"
-                    stroke="#F59E0B"
-                    strokeWidth="2.4"
-                    strokeDasharray="5 3"
-                  />
-                  <path
-                    d="M0 46 L420 46"
-                    stroke="#64748B"
-                    strokeOpacity="0.45"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-              </div>
-
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                {CHAOS_POINTS.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border border-slate-800/80 bg-void/55 p-4"
-                  >
-                    <span className="inline-block rounded bg-amber/15 px-2 py-0.5 font-mono text-[10px] text-amber-bright">
-                      {item.tag}
-                    </span>
-                    <h4 className="mt-2 font-heading text-sm font-bold text-slate-100">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ) : null}
-
-          {/* Clarity Panel */}
-          {mode !== 'chaos' ? (
-            <motion.div
-              layout={!prefersReduced}
-              initial={prefersReduced ? false : { opacity: 0.9, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.4 }}
-              className={cn(
-                'relative overflow-hidden rounded-3xl border border-teal/30 bg-gradient-to-b from-[#0A1622]/90 to-[#060B12] p-6 sm:p-8 shadow-[0_0_60px_-25px_rgba(20,184,166,0.35)]',
-                mode === 'clarity' && 'lg:col-span-2'
-              )}
-            >
-              <div className="flex items-center justify-between border-b border-teal/20 pb-5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal/40 bg-teal/15 text-teal-bright">
-                    <CheckCircle2 className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-heading text-xl font-bold text-white">
-                      SANKET Predictive Core
-                    </h3>
-                    <p className="font-mono text-xs text-teal-bright">
-                      PROBABILISTIC P10/P50/P90 · AUTONOMOUS RL
-                    </p>
-                  </div>
-                </div>
-                <span className="hidden rounded-full border border-teal/35 bg-teal/15 px-3 py-1 font-mono text-[11px] text-teal-bright sm:inline-block">
-                  94.2% CONFORMAL
+              <motion.span
+                aria-hidden="true"
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-slate-700 text-slate-400 transition-colors duration-300 group-hover:border-teal/60 group-hover:text-teal-bright md:flex"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </motion.span>
+              <div>
+                <span className="inline-block rounded-full border border-teal/30 bg-teal/10 px-2.5 py-0.5 font-mono text-[10px] text-teal-bright">
+                  {row.toTag}
                 </span>
+                <h3 className="mt-3 font-heading text-lg font-semibold text-white">{row.to}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{row.toDetail}</p>
               </div>
-
-              {/* Calibrated Confidence Envelope SVG */}
-              <div className="my-6 rounded-2xl border border-teal/20 bg-void/65 p-4">
-                <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-slate-400">
-                  <span>CALIBRATED P10–P90 ENVELOPE + RL REPLENISHMENT</span>
-                  <span className="text-teal-bright">OPTIMAL SERVICE LEVEL</span>
-                </div>
-                <svg viewBox="0 0 420 90" className="h-20 w-full" fill="none" aria-hidden="true">
-                  <path
-                    d="M0 54 C70 48, 140 30, 210 34 C280 38, 350 20, 420 24 L420 60 C350 54, 280 68, 210 64 C140 60, 70 72, 0 74 Z"
-                    fill="url(#clarityBand)"
-                    fillOpacity="0.28"
-                  />
-                  <path
-                    d="M0 64 C70 59, 140 45, 210 49 C280 53, 350 37, 420 42"
-                    stroke="#2DD4BF"
-                    strokeWidth="2.6"
-                  />
-                  <defs>
-                    <linearGradient id="clarityBand" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#3B82F6" />
-                      <stop offset="1" stopColor="#14B8A6" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                {CLARITY_POINTS.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border border-slate-800/80 bg-void/55 p-4"
-                  >
-                    <span className="inline-block rounded bg-teal/15 px-2 py-0.5 font-mono text-[10px] text-teal-bright">
-                      {item.tag}
-                    </span>
-                    <h4 className="mt-2 font-heading text-sm font-bold text-slate-100">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ) : null}
-        </div>
+            </RevealItem>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

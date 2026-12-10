@@ -1,4 +1,12 @@
-import { type ButtonHTMLAttributes, type MouseEvent, type ReactNode, useRef, useState } from 'react';
+import {
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+  useRef,
+  useState,
+} from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { cn } from '@/utils/cn';
 
@@ -9,89 +17,132 @@ interface Ripple {
   size: number;
 }
 
-interface MagneticButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+type NativeButtonProps = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart' | 'onAnimationEnd' | 'style'
+>;
+
+interface MagneticButtonProps extends NativeButtonProps {
   children: ReactNode;
   variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  /** Label shown inside the morphing cursor while hovering. */
   cursorTag?: string;
   onSoundCue?: () => void;
+  /** Magnetic pull strength (0–1). */
+  strength?: number;
 }
 
+const SPRING = { stiffness: 220, damping: 18, mass: 0.4 };
+
+/**
+ * Magnetic CTA: the button body follows the pointer on a spring while its label moves
+ * a little further (parallax), plus a ripple + gradient sheen on press.
+ * Motion values bypass React renders, so tracking costs nothing per frame.
+ */
 export function MagneticButton({
   children,
   className,
   variant = 'primary',
+  size = 'md',
   cursorTag = 'ACTIVATE',
   onSoundCue,
   onClick,
+  strength = 0.32,
   ...props
 }: MagneticButtonProps) {
   const prefersReduced = useReducedMotion();
   const btnRef = useRef<HTMLButtonElement>(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [ripples, setRipples] = useState<Ripple[]>([]);
 
-  const handleMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
-    if (prefersReduced || !btnRef.current) return;
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, SPRING);
+  const y = useSpring(my, SPRING);
+  const labelX = useTransform(x, (v) => v * 0.45);
+  const labelY = useTransform(y, (v) => v * 0.45);
+
+  const handlePointerMove = (e: PointerEvent<HTMLButtonElement>) => {
+    if (prefersReduced || e.pointerType !== 'mouse' || !btnRef.current) return;
     const rect = btnRef.current.getBoundingClientRect();
-    const relX = e.clientX - rect.left - rect.width / 2;
-    const relY = e.clientY - rect.top - rect.height / 2;
-    setOffset({ x: relX * 0.2, y: relY * 0.25 });
+    mx.set((e.clientX - rect.left - rect.width / 2) * strength);
+    my.set((e.clientY - rect.top - rect.height / 2) * strength * 1.2);
   };
 
-  const handleMouseLeave = () => {
-    setOffset({ x: 0, y: 0 });
+  const reset = () => {
+    mx.set(0);
+    my.set(0);
   };
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     onSoundCue?.();
     if (!prefersReduced && btnRef.current) {
       const rect = btnRef.current.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const x = e.clientX - rect.left - size / 2;
-      const y = e.clientY - rect.top - size / 2;
+      const sizePx = Math.max(rect.width, rect.height);
       const id = Date.now() + Math.random();
-      setRipples((prev) => [...prev.slice(-3), { id, x, y, size }]);
-      window.setTimeout(() => {
-        setRipples((prev) => prev.filter((r) => r.id !== id));
-      }, 650);
+      setRipples((prev) => [
+        ...prev.slice(-3),
+        {
+          id,
+          x: e.clientX - rect.left - sizePx / 2,
+          y: e.clientY - rect.top - sizePx / 2,
+          size: sizePx,
+        },
+      ]);
+      window.setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 650);
     }
     onClick?.(e);
   };
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-gradient-to-r from-blue-700 via-blue-600 to-teal-700 text-white shadow-[0_0_32px_-8px_rgba(37,99,235,0.85)] hover:shadow-[0_0_42px_-6px_rgba(20,184,166,0.9)] border border-white/20'
+      ? 'bg-gradient-to-r from-blue-600 via-blue-600 to-teal-600 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset,0_18px_40px_-14px_rgba(37,99,235,0.8)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.2)_inset,0_22px_50px_-12px_rgba(20,184,166,0.75)]'
       : variant === 'secondary'
         ? 'glass-card text-slate-100 hover:border-teal/50 hover:text-white'
         : 'bg-transparent text-slate-300 hover:text-white border border-slate-700/60 hover:border-slate-500';
 
+  const sizeClasses =
+    size === 'sm' ? 'px-4 py-2 text-xs' : size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3.5 text-sm';
+
   return (
-    <button
+    <motion.button
       ref={btnRef}
       data-cursor={cursorTag}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={reset}
+      onBlur={reset}
       onClick={handleClick}
-      style={{
-        transform: prefersReduced
-          ? undefined
-          : `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,
-      }}
+      style={prefersReduced ? undefined : { x, y }}
+      whileTap={prefersReduced ? undefined : { scale: 0.97 }}
       className={cn(
-        'group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-200 active:scale-[0.98]',
+        'group relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-wide transition-[box-shadow,border-color,color] duration-300',
+        sizeClasses,
         variantClasses,
         className
       )}
       {...props}
     >
+      {/* Sheen sweep on hover */}
+      {variant === 'primary' ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out-expo group-hover:translate-x-full"
+        />
+      ) : null}
       {ripples.map((r) => (
         <span
           key={r.id}
+          aria-hidden="true"
           className="ripple-wave"
           style={{ left: r.x, top: r.y, width: r.size, height: r.size }}
         />
       ))}
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-    </button>
+      <motion.span
+        className="relative z-10 inline-flex items-center gap-2.5"
+        style={prefersReduced ? undefined : { x: labelX, y: labelY }}
+      >
+        {children}
+      </motion.span>
+    </motion.button>
   );
 }

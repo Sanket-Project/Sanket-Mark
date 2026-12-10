@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { ShieldCheck, X } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import { Modal } from '@/components/ui/Modal';
 
 export type LegalDocId = 'privacy' | 'terms' | 'gxp' | null;
 
@@ -34,52 +34,26 @@ const DOCS: Record<Exclude<LegalDocId, null>, { title: string; badge: string; bo
 };
 
 export function LegalModal({ docId, onClose }: { docId: LegalDocId; onClose: () => void }) {
-  useEffect(() => {
-    if (!docId) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [docId, onClose]);
-
-  if (!docId) return null;
-  const doc = DOCS[docId];
+  const doc = docId ? DOCS[docId] : null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="legal-modal-title"
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-void/80 p-4 backdrop-blur-md"
-      onClick={onClose}
-    >
-      <div
-        className="glass-panel relative w-full max-w-lg rounded-3xl p-6 sm:p-8"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close document modal"
-          className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 text-slate-400 hover:text-white"
-        >
-          <X className="h-4 w-4" />
-        </button>
-
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-electric/35 bg-electric/10 px-3 py-1 font-mono text-[11px] text-electric-bright">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          {doc.badge}
-        </span>
-        <h2 id="legal-modal-title" className="mt-4 font-display text-xl font-bold text-white">
-          {doc.title}
-        </h2>
-        <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
-          {doc.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </div>
-    </div>
+    <Modal open={Boolean(docId)} onClose={onClose} labelledBy="legal-modal-title" closeLabel="Close document">
+      {doc ? (
+        <>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-electric/35 bg-electric/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-electric-bright">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            {doc.badge}
+          </span>
+          <h2 id="legal-modal-title" className="mt-4 pr-10 font-display text-xl font-semibold text-white">
+            {doc.title}
+          </h2>
+          <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+            {doc.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </>
+      ) : null}
+    </Modal>
   );
 }

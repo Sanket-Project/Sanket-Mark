@@ -23,9 +23,14 @@ export interface VerticalConfig {
   shortLabel: string;
   tagline: string;
   description: string;
+  /** Chart mark colour — colour-blind validated against the dark chart surface. */
   accentHex: string;
+  /** Brighter UI accent for glows, icons and borders (not used for data marks). */
+  uiHex: string;
+  /** Comparison series colour (neutral, dashed) — keeps the vertical's own series dominant. */
   secondaryHex: string;
-  accentBadge: string;
+  /** One-line description of the vertical's signature visual, used as the chart caption. */
+  motif: string;
   chartTitle: string;
   chartType: 'seasonal' | 'coldchain' | 'lifecycle' | 'harvest' | 'echelon';
   primaryLabel: string;
@@ -57,12 +62,32 @@ export interface BentoFeature {
   metricLabel: string;
   span: string;
   accent: 'blue' | 'teal' | 'amber';
+  /** Which animated micro-visual the bento card renders. */
+  visual: 'ensemble' | 'vectors' | 'radar' | 'tenants' | 'sawtooth' | 'ledger';
   technicalSpec: string;
   highlights: string[];
 }
 
+export type PlanId = 'growth' | 'scale' | 'enterprise';
+
+/** What the visitor chose in the pricing section — carried into the checkout simulation. */
+export interface PlanSelection {
+  plan: PlanId;
+  annual: boolean;
+  currency: 'USD' | 'INR';
+}
+
+export function planPrice(tier: PricingTier, annual: boolean, currency: 'USD' | 'INR'): number {
+  if (currency === 'USD') return annual ? tier.annualUsd : tier.monthlyUsd;
+  return annual ? tier.annualInr : tier.monthlyInr;
+}
+
+export function formatPlanPrice(amount: number, currency: 'USD' | 'INR'): string {
+  return currency === 'USD' ? `$${amount.toLocaleString('en-US')}` : `₹${amount.toLocaleString('en-IN')}`;
+}
+
 export interface PricingTier {
-  id: 'growth' | 'scale' | 'enterprise';
+  id: PlanId;
   name: string;
   tagline: string;
   monthlyUsd: number;
@@ -164,9 +189,10 @@ export const VERTICALS: VerticalConfig[] = [
     tagline: 'Seasonal trend curves, size-curve matrices & zero-panic markdowns',
     description:
       'Capture viral aesthetic shifts from Google Trends and social feeds before stockouts hit. SANKET models color/size cannibalization and schedules causal markdown ladders that preserve gross margin.',
-    accentHex: '#3B82F6',
-    secondaryHex: '#2DD4BF',
-    accentBadge: 'border-electric/30 bg-electric/10 text-electric-bright',
+    accentHex: '#A855F7',
+    uiHex: '#C084FC',
+    secondaryHex: '#64748B',
+    motif: 'Seasonal trend curves — SS/AW velocity waves vs. a static plan',
     chartTitle: 'Seasonal Trend Velocity vs. Causal Markdown Curve',
     chartType: 'seasonal',
     primaryLabel: 'Predicted Sell-Through',
@@ -195,15 +221,54 @@ export const VERTICALS: VerticalConfig[] = [
     ],
   },
   {
+    id: 'electronics',
+    name: 'Consumer Electronics',
+    shortLabel: 'Electronics',
+    tagline: 'Short lifecycle surges, BOM lead-time hedging & launch allocation',
+    description:
+      'Electronics SKUs live and die within 16-week launch windows. SANKET combines Chronos zero-shot priors with Reddit hardware sentiment and competitor price tracking to synchronize factory lead times.',
+    accentHex: '#3B82F6',
+    uiHex: '#60A5FA',
+    secondaryHex: '#64748B',
+    motif: 'Launch surge S-curve vs. component lead-time buffer',
+    chartTitle: 'Launch Surge Curve vs. Component Lead-Time Buffer',
+    chartType: 'lifecycle',
+    primaryLabel: 'Launch Demand (P50)',
+    secondaryLabel: 'Safety Buffer Target',
+    unitSuffix: ' units',
+    kpis: [
+      { label: 'Launch Forecast Accuracy', value: '93.4%', delta: 'Chronos + DeepAR' },
+      { label: 'Obsolescence Write-Off', value: '-28.5%', delta: 'Lifecycle Decay' },
+      { label: 'Price Elasticity Lift', value: '+11.2%', delta: 'Margin Optimized' },
+    ],
+    capabilities: [
+      'Zero-shot demand ramps for flagship & accessory launches',
+      'BOM-level multi-echelon allocation across hubs & retail',
+      'Live competitor price scrape + causal elasticity re-pricing',
+      'Reddit / tech review sentiment surge triggers via WebSocket',
+    ],
+    chartData: [
+      { label: 'L+1', primary: 260, secondary: 300, lower: 210, upper: 325 },
+      { label: 'L+2', primary: 680, secondary: 620, lower: 590, upper: 790 },
+      { label: 'L+3', primary: 1450, secondary: 1210, lower: 1280, upper: 1640 },
+      { label: 'L+4', primary: 1690, secondary: 1490, lower: 1510, upper: 1890 },
+      { label: 'L+5', primary: 1380, secondary: 1420, lower: 1220, upper: 1560 },
+      { label: 'L+6', primary: 1090, secondary: 1180, lower: 950, upper: 1240 },
+      { label: 'L+7', primary: 840, secondary: 940, lower: 730, upper: 960 },
+      { label: 'L+8', primary: 670, secondary: 720, lower: 575, upper: 770 },
+    ],
+  },
+  {
     id: 'pharma',
     name: 'Pharmaceuticals',
     shortLabel: 'Pharma & Cold-Chain',
     tagline: '21 CFR Part 11 audit trails, GxP compliance & cold-chain excursion lines',
     description:
       'Built for regulated biologics and critical-care distribution. Every forecast adjustment, batch release decision, and 2°C–8°C lane telemetry reading is signed into an immutable PostgreSQL audit ledger.',
-    accentHex: '#14B8A6',
-    secondaryHex: '#F59E0B',
-    accentBadge: 'border-teal/35 bg-teal/10 text-teal-bright',
+    accentHex: '#11A898',
+    uiHex: '#2DD4BF',
+    secondaryHex: '#64748B',
+    motif: 'Cold-chain lane temperature inside the 2–8 °C GxP corridor',
     chartTitle: 'Cold-Chain Lane Telemetry (2°C–8°C GxP Envelope)',
     chartType: 'coldchain',
     primaryLabel: 'Lane Temp (°C)',
@@ -234,52 +299,16 @@ export const VERTICALS: VerticalConfig[] = [
     ],
   },
   {
-    id: 'electronics',
-    name: 'Consumer Electronics',
-    shortLabel: 'Electronics',
-    tagline: 'Short lifecycle surges, BOM lead-time hedging & launch allocation',
-    description:
-      'Electronics SKUs live and die within 16-week launch windows. SANKET combines Chronos zero-shot priors with Reddit hardware sentiment and competitor price tracking to synchronize factory lead times.',
-    accentHex: '#60A5FA',
-    secondaryHex: '#F59E0B',
-    accentBadge: 'border-electric-bright/30 bg-electric/10 text-electric-bright',
-    chartTitle: 'Launch Surge Curve vs. Component Lead-Time Buffer',
-    chartType: 'lifecycle',
-    primaryLabel: 'Launch Demand (P50)',
-    secondaryLabel: 'Safety Buffer Target',
-    unitSuffix: ' units',
-    kpis: [
-      { label: 'Launch Forecast Accuracy', value: '93.4%', delta: 'Chronos + DeepAR' },
-      { label: 'Obsolescence Write-Off', value: '-28.5%', delta: 'Lifecycle Decay' },
-      { label: 'Price Elasticity Lift', value: '+11.2%', delta: 'Margin Optimized' },
-    ],
-    capabilities: [
-      'Zero-shot demand ramps for flagship & accessory launches',
-      'BOM-level multi-echelon allocation across hubs & retail',
-      'Live competitor price scrape + causal elasticity re-pricing',
-      'Reddit / tech review sentiment surge triggers via WebSocket',
-    ],
-    chartData: [
-      { label: 'L+1', primary: 260, secondary: 300, lower: 210, upper: 325 },
-      { label: 'L+2', primary: 680, secondary: 620, lower: 590, upper: 790 },
-      { label: 'L+3', primary: 1450, secondary: 1210, lower: 1280, upper: 1640 },
-      { label: 'L+4', primary: 1690, secondary: 1490, lower: 1510, upper: 1890 },
-      { label: 'L+5', primary: 1380, secondary: 1420, lower: 1220, upper: 1560 },
-      { label: 'L+6', primary: 1090, secondary: 1180, lower: 950, upper: 1240 },
-      { label: 'L+7', primary: 840, secondary: 940, lower: 730, upper: 960 },
-      { label: 'L+8', primary: 670, secondary: 720, lower: 575, upper: 770 },
-    ],
-  },
-  {
     id: 'agriculture',
     name: 'Agriculture',
     shortLabel: 'Agriculture',
     tagline: 'Weather anomaly signals, perishable spoilage windows & input demand',
     description:
       'Align seed, fertilizer, and fresh-produce distribution with micro-climate shifts. SANKET fuses hyperlocal precipitation, soil moisture, and transit heat exposure directly into EOQ and spoilage models.',
-    accentHex: '#F59E0B',
-    secondaryHex: '#14B8A6',
-    accentBadge: 'border-amber/35 bg-amber/10 text-amber-bright',
+    accentHex: '#65A30D',
+    uiHex: '#A3E635',
+    secondaryHex: '#64748B',
+    motif: 'Harvest intake vs. cold-storage capacity through the monsoon',
     chartTitle: 'Harvest Intake Forecast vs. Perishable Spoilage Risk',
     chartType: 'harvest',
     primaryLabel: 'Projected Yield Supply',
@@ -314,9 +343,10 @@ export const VERTICALS: VerticalConfig[] = [
     tagline: 'Intermittent spare-parts velocity, dealer tiers & multi-echelon EOQ',
     description:
       'Long-tail industrial fasteners, power tools, and OEM spares suffer from lumpy intermittent demand. DeepAR + LightGBM quantile modeling eliminates dead capital while hitting strict SLA fill targets.',
-    accentHex: '#93C5FD',
-    secondaryHex: '#FBBF24',
-    accentBadge: 'border-sky-400/30 bg-sky-500/10 text-sky-300',
+    accentHex: '#D97706',
+    uiHex: '#FBBF24',
+    secondaryHex: '#64748B',
+    motif: 'Lumpy dealer demand vs. RL-optimal multi-echelon stock floor',
     chartTitle: 'Multi-Echelon Dealer Replenishment vs. Safety Stock',
     chartType: 'echelon',
     primaryLabel: 'Dealer Demand Signal',
@@ -349,88 +379,89 @@ export const VERTICALS: VerticalConfig[] = [
 export const BENTO_FEATURES: BentoFeature[] = [
   {
     id: 'ml-ensemble',
-    badge: '5-STAGE ML CORE',
-    title: 'Ensembled Forecasting & Zero-Shot Cold Start',
+    badge: '5-STAGE ML FORECASTING',
+    title: 'An ensemble that knows what it doesn’t know.',
     summary:
-      'Blends Chronos foundation transformers, DeepAR probabilistic RNNs, and LightGBM tabular features into calibrated P10/P50/P90 intervals—even for SKUs with zero sales history.',
+      'Chronos foundation transformers, DeepAR probabilistic RNNs and LightGBM gradient boosting are stacked by a meta-learner, then conformally calibrated into honest P10 / P50 / P90 intervals.',
     metric: '-34.8%',
-    metricLabel: 'wMAPE reduction vs. ARIMA',
-    span: 'lg:col-span-2',
+    metricLabel: 'wMAPE vs. ARIMA baseline',
+    span: 'md:col-span-2 lg:col-span-2 lg:row-span-2',
     accent: 'blue',
+    visual: 'ensemble',
     technicalSpec:
-      'ensemble = 0.36*Chronos + 0.34*DeepAR + 0.30*LightGBM -> conformal_quantile([0.1, 0.5, 0.9])',
-    highlights: ['Chronos Zero-Shot', 'DeepAR Quantiles', 'LightGBM Lag Graph', '768-dim SKU Vectors'],
+      'ensemble = 0.36·Chronos + 0.34·DeepAR + 0.30·LightGBM → conformal_quantile([0.1, 0.5, 0.9])',
+    highlights: ['Chronos-T5', 'DeepAR quantiles', 'LightGBM lag graph', 'Meta-stacker', 'Conformal P90'],
   },
   {
-    id: 'causal-elasticity',
-    badge: 'CAUSAL INFERENCE',
-    title: 'True Price Elasticity & Promo Attribution',
+    id: 'zero-shot',
+    badge: 'ZERO-SHOT CHRONOS',
+    title: 'Forecast SKUs that have never sold.',
     summary:
-      'Double-ML counterfactual modeling strips out seasonality and halo effects so you know exact unit lift before launching a discount or markdown.',
-    metric: 'ε = -1.72',
-    metricLabel: 'Real-time SKU price sensitivity',
-    span: 'lg:col-span-1',
-    accent: 'amber',
-    technicalSpec: 'cate_lift = double_ml(price_delta, control=[weather, trends, competitor_idx])',
-    highlights: ['Double-ML Treatment', 'Cannibalization Guard', 'Markdown Timing'],
-  },
-  {
-    id: 'optimization-suite',
-    badge: 'RL & OPERATIONS RESEARCH',
-    title: 'Multi-Echelon Optimization Suite',
-    summary:
-      'Translates probabilistic curves into executable PO quantities: dynamic safety stock, EOQ lot sizing, markdown ladders, and RL replenishment across hubs.',
-    metric: '98.4%',
-    metricLabel: 'Target service fill rate',
-    span: 'lg:col-span-1',
+      'New launches are embedded into a 768-dim attribute space and inherit demand priors from their nearest behavioural cohorts — day-one forecasts with zero history.',
+    metric: '89.2%',
+    metricLabel: 'cold-start accuracy',
+    span: 'md:col-span-2 lg:col-span-2',
     accent: 'teal',
-    technicalSpec: 'policy.step(echelon_state, p90_demand, lead_time_sigma) -> po_qty, transfer_map',
-    highlights: ['Safety Stock', 'EOQ Solver', 'RL Replenishment', 'Dynamic Markdown'],
-  },
-  {
-    id: 'pharma-gxp',
-    badge: 'PHARMA GXP & 21 CFR PART 11',
-    title: 'Immutable Audit Logs & Cold-Chain Readiness',
-    summary:
-      'Cryptographically chained audit trails, e-signature checkpoints, lot batch release validation, and continuous 2°C–8°C excursion telemetry.',
-    metric: '21 CFR',
-    metricLabel: 'Part 11 compliant ledger',
-    span: 'lg:col-span-1',
-    accent: 'teal',
-    technicalSpec: 'SHA256(prev_hash || actor_id || batch_release_state || signed_ts) -> immutable_log',
-    highlights: ['Immutable Audit Trail', 'Cold-Chain Alerts', 'Batch Release Gate'],
+    visual: 'vectors',
+    technicalSpec: 'prior = chronos.zero_shot(embed(sku_attrs) ⟶ knn(cohort_idx, k=12))',
+    highlights: ['768-dim pgvector', 'Cohort kNN', 'Launch ramps'],
   },
   {
     id: 'signal-ingestion',
-    badge: 'REAL-TIME WEBSOCKETS',
-    title: 'External Signal Fusion',
+    badge: 'SIGNAL INGESTION',
+    title: 'The outside world, streamed in.',
     summary:
-      'Ingests hyperlocal weather, Google Trends velocity, Reddit buzz, FDA recall notices, and competitor price moves over low-latency WebSocket streams.',
+      'Weather, Google Trends, Reddit, FDA recalls and competitor prices land over WebSockets and re-weight forecasts in real time.',
     metric: '42ms',
-    metricLabel: 'Median signal propagation',
+    metricLabel: 'p95 propagation',
     span: 'lg:col-span-1',
-    accent: 'blue',
-    technicalSpec: 'ws://stream.sanket/v2/signals -> [weather, trends, reddit, fda, pricing]',
-    highlights: ['Weather & Storms', 'Google Trends', 'Reddit & FDA Feeds', 'Competitor Pricing'],
+    accent: 'amber',
+    visual: 'radar',
+    technicalSpec: 'ws://stream.sanket/v2/signals → [weather, trends, reddit, fda, pricing]',
+    highlights: ['Weather', 'Trends', 'Reddit', 'FDA', 'Pricing'],
   },
   {
     id: 'enterprise-rls',
-    badge: 'MULTI-TENANT INFRASTRUCTURE',
-    title: 'PostgreSQL RLS, Connectors & Razorpay Billing',
+    badge: 'MULTI-TENANT RLS',
+    title: 'Isolation enforced by Postgres itself.',
     summary:
-      'Row-Level Security enforces strict tenant isolation across 31+ normalized tables with native Shopify, NetSuite, SAP, and Razorpay subscription metering.',
+      'Row-Level Security scopes every query across 31+ tables by tenant — no application-layer trust required.',
     metric: '31+',
-    metricLabel: 'RLS-isolated Postgres tables',
-    span: 'lg:col-span-3',
+    metricLabel: 'RLS-isolated tables',
+    span: 'lg:col-span-1',
     accent: 'blue',
+    visual: 'tenants',
     technicalSpec:
       "CREATE POLICY tenant_isolation ON forecast_runs USING (tenant_id = current_setting('app.tenant_id')::uuid);",
-    highlights: [
-      'PostgreSQL RLS Isolation',
-      'Shopify / ERP Webhooks',
-      'WebSocket Live Streams',
-      'Razorpay Automated Billing',
-    ],
+    highlights: ['PostgreSQL RLS', 'Shopify / ERP webhooks', 'Razorpay metering'],
+  },
+  {
+    id: 'optimization-suite',
+    badge: 'OPTIMIZATION SUITE',
+    title: 'From probability to purchase order.',
+    summary:
+      'Safety stock, EOQ lot sizing, causal markdown ladders and RL multi-echelon replenishment turn every forecast band into an executable decision.',
+    metric: '98.4%',
+    metricLabel: 'target service fill rate',
+    span: 'md:col-span-2 lg:col-span-2',
+    accent: 'teal',
+    visual: 'sawtooth',
+    technicalSpec: 'policy.step(echelon_state, p90_demand, lead_time_σ) → po_qty, transfer_map, markdown_pct',
+    highlights: ['Safety stock', 'EOQ', 'Markdown (Double-ML)', 'Multi-echelon RL'],
+  },
+  {
+    id: 'pharma-gxp',
+    badge: 'GxP · 21 CFR PART 11',
+    title: 'Audit trails a regulator can verify.',
+    summary:
+      'Hash-chained, e-signed audit logs, batch-release gates and continuous 2–8 °C cold-chain telemetry — compliance as a property of the data model.',
+    metric: '100%',
+    metricLabel: 'Part 11 traceability',
+    span: 'md:col-span-2 lg:col-span-2',
+    accent: 'teal',
+    visual: 'ledger',
+    technicalSpec: 'SHA256(prev_hash ‖ actor_id ‖ batch_state ‖ signed_ts) → immutable_log',
+    highlights: ['Hash-chained ledger', 'E-signatures', 'Cold-chain alerts'],
   },
 ];
 
