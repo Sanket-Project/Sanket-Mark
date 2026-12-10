@@ -45,15 +45,14 @@
 @tailwind utilities;
 
 :root {
-  --bg-void: #04060a;
-  --bg-obsidian: #0a0f18;
-  --bg-surface: #0e1522;
-  --accent-blue: #3b82f6;
-  --accent-teal: #14b8a6;
-  --accent-amber: #f59e0b;
+  /* Four-colour palette — keep in step with tailwind.config.ts and src/theme/palette.ts */
+  --paper: #f5f3ee;
+  --ink: #15181d;
+  --stone: #63676f;
+  --accent: #0f6b5f;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -61,16 +60,16 @@ html {
   position: relative;
   /* Reserve the scrollbar lane so locking scroll (intro, modals) never reflows the page. */
   scrollbar-gutter: stable;
-  background-color: var(--bg-void);
-  color: #f8fafc;
+  background-color: var(--paper);
+  color: var(--ink);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg-void);
-  color: #f8fafc;
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   font-feature-settings: 'cv11', 'ss01';
   overflow-x: hidden;
@@ -99,16 +98,16 @@ html.has-custom-cursor select {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-void);
+  background: var(--paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(21, 24, 29, 0.18);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 130, 246, 0.5);
+  background: rgba(15, 107, 95, 0.6);
 }
 
 @layer components {
@@ -120,7 +119,7 @@ html.has-custom-cursor select {
     z-index: 60;
     /* Plain alpha (no mix-blend-mode): a full-screen blended layer forces the whole page
      * to be re-composited every frame, which is costly on mobile GPUs. */
-    opacity: 0.035;
+    opacity: 0.022;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   }
 
@@ -128,8 +127,8 @@ html.has-custom-cursor select {
   .grid-bg {
     background-size: 72px 72px;
     background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(21, 24, 29, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(21, 24, 29, 0.045) 1px, transparent 1px);
   }
 
   /* Slow-drifting aurora blobs (transform-only animation → compositor friendly).
@@ -138,36 +137,33 @@ html.has-custom-cursor select {
   .aurora {
     position: absolute;
     border-radius: 9999px;
-    opacity: 0.55;
+    opacity: 0.5;
     pointer-events: none;
     will-change: transform;
     -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
     mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
   }
 
-  /* Frosted surface. In-flow panels sit on a near-flat dark canvas, so they skip the
-   * (expensive) backdrop blur; floating layers opt in with .glass-blur. */
+  /* Raised paper surface. In-flow panels skip the (expensive) backdrop blur;
+   * floating layers opt in with .glass-blur. */
   .glass-panel {
-    background: linear-gradient(155deg, rgba(14, 21, 34, 0.88) 0%, rgba(10, 15, 24, 0.76) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: #fbfaf7;
+    border: 1px solid rgba(21, 24, 29, 0.1);
     box-shadow:
-      0 30px 80px -20px rgba(0, 0, 0, 0.7),
-      0 10px 24px -12px rgba(0, 0, 0, 0.6),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+      0 24px 60px -32px rgba(21, 24, 29, 0.22),
+      0 2px 6px -2px rgba(21, 24, 29, 0.06);
   }
 
   .glass-blur {
-    background: linear-gradient(155deg, rgba(14, 21, 34, 0.78) 0%, rgba(10, 15, 24, 0.62) 100%);
+    background: rgba(251, 250, 247, 0.82);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
 
   .glass-card {
-    background: linear-gradient(165deg, rgba(16, 24, 39, 0.8) 0%, rgba(8, 12, 20, 0.9) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.13);
-    box-shadow:
-      0 18px 40px -24px rgba(0, 0, 0, 0.8),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    background: #fbfaf7;
+    border: 1px solid rgba(21, 24, 29, 0.1);
+    box-shadow: 0 14px 32px -24px rgba(21, 24, 29, 0.25);
   }
 
   /* Cursor-tracked spotlight border. Set --mx / --my (px) on the element. */
@@ -184,7 +180,7 @@ html.has-custom-cursor select {
     padding: 1px;
     background: radial-gradient(
       360px circle at var(--mx, 50%) var(--my, 0%),
-      var(--spot, rgba(45, 212, 191, 0.75)),
+      var(--spot, rgba(15, 107, 95, 0.7)),
       transparent 60%
     );
     -webkit-mask:
@@ -203,16 +199,14 @@ html.has-custom-cursor select {
     --spot-opacity: 1;
   }
 
+  /* Emphasised phrase: solid accent, no gradient. */
   .text-gradient-sanket {
-    background: linear-gradient(110deg, #f8fafc 0%, #93c5fd 30%, #2dd4bf 62%, #fbbf24 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
   }
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgba(148, 163, 184, 0.35);
+    -webkit-text-stroke: 1px rgba(21, 24, 29, 0.28);
   }
 
   .eyebrow {
@@ -263,22 +257,22 @@ html.has-custom-cursor select {
     border-radius: 9999px;
     background: linear-gradient(
       90deg,
-      var(--range-from, #3b82f6) 0%,
-      var(--range-to, #2dd4bf) var(--fill, 50%),
-      rgba(148, 163, 184, 0.18) var(--fill, 50%)
+      var(--accent) 0%,
+      var(--accent) var(--fill, 50%),
+      rgba(21, 24, 29, 0.14) var(--fill, 50%)
     );
   }
 
   .range-sanket::-moz-range-track {
     height: 4px;
     border-radius: 9999px;
-    background: rgba(148, 163, 184, 0.18);
+    background: rgba(21, 24, 29, 0.14);
   }
 
   .range-sanket::-moz-range-progress {
     height: 4px;
     border-radius: 9999px;
-    background: linear-gradient(90deg, var(--range-from, #3b82f6), var(--range-to, #2dd4bf));
+    background: var(--accent);
   }
 
   .range-sanket::-webkit-slider-thumb {
@@ -288,11 +282,9 @@ html.has-custom-cursor select {
     height: 18px;
     width: 18px;
     border-radius: 9999px;
-    background: #f8fafc;
-    border: 4px solid #0a0f18;
-    box-shadow:
-      0 0 0 1px rgba(45, 212, 191, 0.7),
-      0 0 18px rgba(45, 212, 191, 0.45);
+    background: var(--paper);
+    border: 4px solid var(--accent);
+    box-shadow: 0 2px 6px rgba(21, 24, 29, 0.2);
     transition: transform 160ms ease;
   }
 
@@ -300,9 +292,8 @@ html.has-custom-cursor select {
     height: 12px;
     width: 12px;
     border-radius: 9999px;
-    background: #f8fafc;
-    border: 4px solid #0a0f18;
-    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.7);
+    background: var(--paper);
+    border: 4px solid var(--accent);
   }
 
   .range-sanket:active::-webkit-slider-thumb {
@@ -315,15 +306,15 @@ html.has-custom-cursor select {
 
   .range-sanket:focus-visible::-webkit-slider-thumb {
     box-shadow:
-      0 0 0 2px #2dd4bf,
-      0 0 0 6px rgba(45, 212, 191, 0.25);
+      0 0 0 2px var(--accent),
+      0 0 0 6px rgba(15, 107, 95, 0.2);
   }
 
   /* Ripple micro-interaction */
   .ripple-wave {
     position: absolute;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.35);
+    background: rgba(245, 243, 238, 0.4);
     pointer-events: none;
     animation: ripple-expand 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
@@ -412,7 +403,7 @@ html.has-custom-cursor select {
 
 /* Accessible focus outlines */
 :focus-visible {
-  outline: 2px solid #2dd4bf;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -423,9 +414,9 @@ html.has-custom-cursor select {
   left: 16px;
   z-index: 120;
   padding: 10px 18px;
-  background: #0e1522;
-  color: #f8fafc;
-  border: 1px solid #2dd4bf;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;

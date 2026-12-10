@@ -96,10 +96,10 @@ export function MagneticButton({
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-gradient-to-r from-blue-600 via-blue-600 to-teal-600 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset,0_18px_40px_-14px_rgba(37,99,235,0.8)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.2)_inset,0_22px_50px_-12px_rgba(20,184,166,0.75)]'
+      ? 'bg-accent text-paper shadow-[0_14px_30px_-16px_rgba(15,107,95,0.55)] hover:bg-accent-deep hover:shadow-[0_18px_36px_-16px_rgba(15,107,95,0.6)]'
       : variant === 'secondary'
-        ? 'glass-card text-slate-100 hover:border-teal/50 hover:text-white'
-        : 'bg-transparent text-slate-300 hover:text-white border border-slate-700/60 hover:border-slate-500';
+        ? 'glass-card text-ink hover:border-accent/50 hover:text-ink'
+        : 'bg-transparent text-ink-soft hover:text-ink border border-ink/15 hover:border-ink/25';
 
   const sizeClasses =
     size === 'sm' ? 'px-4 py-2 text-xs' : size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3.5 text-sm';
@@ -115,7 +115,7 @@ export function MagneticButton({
       style={prefersReduced ? undefined : { x, y }}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
       className={cn(
-        'group relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-wide transition-[box-shadow,border-color,color] duration-300',
+        'group relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-wide transition-[box-shadow,border-color,color,background-color] duration-300',
         sizeClasses,
         variantClasses,
         className
@@ -126,7 +126,7 @@ export function MagneticButton({
       {variant === 'primary' ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out-expo group-hover:translate-x-full"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-paper/20 to-transparent transition-transform duration-700 ease-out-expo group-hover:translate-x-full"
         />
       ) : null}
       {ripples.map((r) => (

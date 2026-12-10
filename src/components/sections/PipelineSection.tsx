@@ -16,9 +16,9 @@ const InventoryHelix3D = lazy(() => import('@/components/three/InventoryHelix3D'
 
 const STAGE_ICONS = [Database, Sparkles, Cpu, GitMerge, ShieldCheck];
 const ACCENT = {
-  blue: { text: 'text-electric-bright', border: 'border-electric/50', hex: '#60A5FA' },
-  teal: { text: 'text-teal-bright', border: 'border-teal/50', hex: '#2DD4BF' },
-  amber: { text: 'text-amber-bright', border: 'border-amber/50', hex: '#FBBF24' },
+  blue: { text: 'text-accent', border: 'border-accent/50', hex: '#0F6B5F' },
+  teal: { text: 'text-accent', border: 'border-accent/50', hex: '#0F6B5F' },
+  amber: { text: 'text-ink', border: 'border-ink/50', hex: '#15181D' },
 } as const;
 
 /**
@@ -165,7 +165,7 @@ export function PipelineSection({ onSoundCue }: { onSoundCue: () => void }) {
         className="relative flex flex-col justify-center overflow-hidden py-24 sm:py-32 lg:h-[100svh] lg:py-0"
       >
         {/* WebGL helix backdrop */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-70">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40">
           {showHelix ? (
             <WebGLErrorBoundary fallback={null}>
               <Suspense fallback={null}>
@@ -173,7 +173,7 @@ export function PipelineSection({ onSoundCue }: { onSoundCue: () => void }) {
               </Suspense>
             </WebGLErrorBoundary>
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-b from-void via-transparent to-void" />
+          <div className="absolute inset-0 bg-gradient-to-b from-paper via-transparent to-paper" />
         </div>
 
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -188,7 +188,7 @@ export function PipelineSection({ onSoundCue }: { onSoundCue: () => void }) {
 
           {/* Progress rail */}
           <div className="mt-10" role="group" aria-label="Pipeline stages">
-            <div className="relative h-px w-full bg-slate-800">
+            <div className="relative h-px w-full bg-ink/10">
               <div ref={railFillRef} className="absolute inset-0 origin-left bg-sanket-line" style={{ transform: 'scaleX(0)' }} />
             </div>
             <ol className="mt-4 grid grid-cols-5 gap-2">
@@ -200,7 +200,7 @@ export function PipelineSection({ onSoundCue }: { onSoundCue: () => void }) {
                     aria-current={active === i ? 'step' : undefined}
                     className={cn(
                       'group flex w-full flex-col items-start gap-1 text-left transition-colors',
-                      active === i ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                      active === i ? 'text-ink' : 'text-stone hover:text-ink'
                     )}
                   >
                     <span className={cn('font-mono text-[11px] tracking-[0.18em]', active === i && ACCENT[s.accent].text)}>
@@ -236,7 +236,7 @@ export function PipelineSection({ onSoundCue }: { onSoundCue: () => void }) {
                   aria-labelledby={`stage-${stage.step}`}
                   className={cn(
                     'glass-card relative flex w-[84vw] shrink-0 snap-center flex-col justify-between rounded-[28px] p-7 transition-[border-color,box-shadow,transform] duration-500 sm:w-[420px] lg:w-[460px]',
-                    isActive ? `${tone.border} -translate-y-1` : 'border-slate-800/80'
+                    isActive ? `${tone.border} -translate-y-1` : 'border-ink/10'
                   )}
                   style={isActive ? { boxShadow: `0 30px 80px -40px ${tone.hex}88` } : undefined}
                 >
@@ -251,39 +251,39 @@ export function PipelineSection({ onSoundCue }: { onSoundCue: () => void }) {
                       >
                         {stage.step}
                       </span>
-                      <span className="rounded-full border border-slate-700/70 bg-void/80 px-3 py-1 font-mono text-[10px] text-slate-300">
+                      <span className="rounded-full border border-ink/15 bg-paper/80 px-3 py-1 font-mono text-[10px] text-ink-soft">
                         {stage.latency}
                       </span>
                     </div>
 
                     <div className="mt-7 flex items-center gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-700/80 bg-void/90">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-ink/15 bg-paper/90">
                         <Icon className={cn('h-5 w-5', tone.text)} />
                       </span>
                       <div>
                         <p className={cn('font-mono text-[10px] uppercase tracking-[0.18em]', tone.text)}>
                           Stage {stage.step} · {stage.subtitle}
                         </p>
-                        <h3 id={`stage-${stage.step}`} className="font-heading text-xl font-semibold text-white">
+                        <h3 id={`stage-${stage.step}`} className="font-heading text-xl font-semibold text-ink">
                           {stage.title}
                         </h3>
                       </div>
                     </div>
 
-                    <p className="mt-5 text-sm leading-relaxed text-slate-300">{stage.details}</p>
+                    <p className="mt-5 text-sm leading-relaxed text-ink-soft">{stage.details}</p>
                   </div>
 
                   <div className="mt-7 space-y-3">
                     <ul className="flex flex-wrap gap-1.5">
                       {stage.stackTags.map((tag) => (
-                        <li key={tag} className="rounded-full border border-slate-800 bg-obsidian px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+                        <li key={tag} className="rounded-full border border-ink/10 bg-paper-raised px-2.5 py-0.5 font-mono text-[10px] text-ink-soft">
                           {tag}
                         </li>
                       ))}
                     </ul>
-                    <p className="truncate rounded-xl border border-slate-800/90 bg-void/85 px-3 py-2.5 font-mono text-[11px] text-slate-200">
+                    <p className="truncate rounded-xl border border-ink/10 bg-paper/85 px-3 py-2.5 font-mono text-[11px] text-ink">
                       <span className={tone.text}>›</span> {stage.codeArtifact}
-                      {isActive ? <span className="ml-0.5 animate-blink-caret text-teal-bright">▍</span> : null}
+                      {isActive ? <span className="ml-0.5 animate-blink-caret text-accent">▍</span> : null}
                     </p>
                   </div>
                 </article>

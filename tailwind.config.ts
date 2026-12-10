@@ -1,50 +1,35 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * SANKET design tokens.
- *
- * Surfaces run void → obsidian → surface. Accents are the three brand signals
- * (electric blue, teal, amber). Each industry vertical gets its own accent so the
- * Verticals showcase reads as five distinct worlds; the `chart` palette holds the
- * colour-blind-validated steps used for data marks (OKLCH L 0.48–0.70 on #070B12).
+ * SANKET design tokens — a four-colour light palette (mirrored in src/theme/palette.ts).
+ *   paper  #F5F3EE  background        ink     #15181D  text & dark surfaces
+ *   stone  #63676F  secondary text    accent  #0F6B5F  the single brand accent
+ * Lines, panels and hovers are tints of these four; no other hues are used.
  */
 const config: Config = {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        void: '#04060A',
-        obsidian: '#0A0F18',
-        surface: '#0E1522',
-        electric: {
-          DEFAULT: '#3B82F6',
-          bright: '#60A5FA',
-          deep: '#1D4ED8',
+        paper: {
+          DEFAULT: '#F5F3EE',
+          raised: '#FBFAF7',
+          sunk: '#ECE9E2',
         },
-        teal: {
-          DEFAULT: '#14B8A6',
-          bright: '#2DD4BF',
-          deep: '#0F766E',
+        ink: {
+          DEFAULT: '#15181D',
+          soft: '#3B4048',
         },
-        amber: {
-          DEFAULT: '#F59E0B',
-          bright: '#FBBF24',
-          deep: '#B45309',
-        },
-        vertical: {
-          apparel: '#C084FC',
-          electronics: '#60A5FA',
-          pharma: '#2DD4BF',
-          agriculture: '#A3E635',
-          hardware: '#FBBF24',
+        stone: '#63676F',
+        accent: {
+          DEFAULT: '#0F6B5F',
+          deep: '#0B5148',
         },
         chart: {
-          forecast: '#11A898',
-          baseline: '#D97706',
-          actual: '#E2E8F0',
-          neutral: '#64748B',
-          grid: 'rgba(148,163,184,0.10)',
+          forecast: '#0F6B5F',
+          baseline: '#63676F',
+          actual: '#15181D',
+          grid: 'rgba(21,24,29,0.08)',
         },
       },
       fontFamily: {
@@ -55,9 +40,7 @@ const config: Config = {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'sanket-glow':
-          'linear-gradient(135deg, rgba(59,130,246,0.18) 0%, rgba(20,184,166,0.14) 50%, rgba(245,158,11,0.12) 100%)',
-        'sanket-line': 'linear-gradient(90deg, #3B82F6 0%, #2DD4BF 50%, #FBBF24 100%)',
+        'sanket-line': 'linear-gradient(90deg, #0F6B5F, #0F6B5F)',
       },
       transitionTimingFunction: {
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',

@@ -10,7 +10,8 @@ import * as THREE from 'three';
  * 2 InstancedMeshes + 1 LineSegments = 3 draw calls.
  */
 
-const STAGE_COLORS = ['#60A5FA', '#2DD4BF', '#60A5FA', '#FBBF24', '#2DD4BF'];
+const STAGE_COLORS = ['#0F6B5F', '#15181D', '#0F6B5F', '#15181D', '#0F6B5F'];
+const PAPER = new THREE.Color('#F5F3EE');
 const PER_STRAND = 90;
 const LENGTH = 14;
 const RADIUS = 0.9;
@@ -82,7 +83,9 @@ function HelixScene({ progressRef }: { progressRef: MutableRefObject<number> }) 
       dummy.scale.setScalar(scales.current[i]);
       dummy.updateMatrix();
       nodes.setMatrixAt(i, dummy.matrix);
-      color.set(STAGE_COLORS[p.stage]).multiplyScalar(p.stage === activeStage ? 1.25 : 0.45);
+      color.set(STAGE_COLORS[p.stage]);
+      // Inactive stages fade toward the paper background; the active stage stays at full ink.
+      if (p.stage !== activeStage) color.lerp(PAPER, 0.75);
       nodes.setColorAt(i, color);
     });
     nodes.instanceMatrix.needsUpdate = true;

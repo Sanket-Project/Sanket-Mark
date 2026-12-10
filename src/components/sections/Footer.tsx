@@ -53,20 +53,20 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/5 bg-[#030508]">
+    <footer className="relative overflow-hidden border-t border-ink/5 bg-paper-sunk">
       {/* Closing CTA */}
       <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-24 sm:px-6 lg:px-8">
         <div
-          className="aurora pointer-events-none absolute left-1/2 top-10 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-electric/25 via-teal/20 to-amber/15"
+          className="aurora pointer-events-none absolute left-1/2 top-10 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-accent/15 via-accent/10 to-transparent"
           aria-hidden="true"
         />
         <div className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <p className="eyebrow text-teal-bright">Next shipment</p>
-            <h2 className="mt-4 font-display text-[2.2rem] font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
+            <p className="eyebrow text-accent">Next shipment</p>
+            <h2 className="mt-4 font-display text-[2.2rem] font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl">
               Turn volatile demand into <span className="text-gradient-sanket">precise decisions.</span>
             </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft">
               Join the operational beta. Bring one vertical and a year of history — get calibrated
               P10/P50/P90 forecasts and replenishment directives inside two weeks.
             </p>
@@ -91,16 +91,16 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 border-t border-white/5 pt-14 lg:grid-cols-12">
+        <div className="grid gap-12 border-t border-ink/5 pt-14 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4">
             <a href="#hero" className="inline-flex items-center gap-2.5" aria-label="SANKET — back to top">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-obsidian">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-paper-raised">
                 <SanketMark className="h-6 w-6" />
               </span>
-              <span className="font-display text-lg font-bold tracking-[0.18em] text-white">SANKET</span>
+              <span className="font-display text-lg font-bold tracking-[0.18em] text-ink">SANKET</span>
             </a>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-stone">
               Predictive supply chain intelligence for apparel, electronics, pharma, agriculture and
               hardware — ensembled ML, zero-shot Chronos and PostgreSQL row-level security.
             </p>
@@ -111,13 +111,13 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
                 rel="noopener noreferrer"
                 onClick={onSoundCue}
                 data-cursor="GITHUB"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-obsidian px-4 py-2 font-mono text-xs text-slate-200 transition-colors hover:border-white/25 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper-raised px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-ink/25 hover:text-ink"
               >
                 <Github className="h-4 w-4" />
                 Sanket-Project/Sanket-Mark
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/25 bg-teal/5 px-3 py-2 font-mono text-[11px] text-teal-bright">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/5 px-3 py-2 font-mono text-[11px] text-accent">
                 <Shield className="h-3.5 w-3.5" />
                 Beta v2.4
               </span>
@@ -127,12 +127,12 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
           {/* Link columns */}
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-4">
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">Platform</h3>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">Platform</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {PLATFORM_LINKS.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="group inline-flex items-center gap-1.5 text-slate-400 transition-colors hover:text-white">
-                      <span className="h-px w-0 bg-teal-bright transition-all duration-300 group-hover:w-3" />
+                    <a href={l.href} className="group inline-flex items-center gap-1.5 text-stone transition-colors hover:text-ink">
+                      <span className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-3" />
                       {l.label}
                     </a>
                   </li>
@@ -140,7 +140,7 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
               </ul>
             </div>
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">Governance</h3>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">Governance</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {LEGAL_LINKS.map((l) => (
                   <li key={l.doc}>
@@ -150,9 +150,9 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
                         onSoundCue();
                         onOpenLegal(l.doc);
                       }}
-                      className="group inline-flex items-center gap-1.5 text-left text-slate-400 transition-colors hover:text-white"
+                      className="group inline-flex items-center gap-1.5 text-left text-stone transition-colors hover:text-ink"
                     >
-                      <span className="h-px w-0 bg-teal-bright transition-all duration-300 group-hover:w-3" />
+                      <span className="h-px w-0 bg-accent transition-all duration-300 group-hover:w-3" />
                       {l.label}
                     </button>
                   </li>
@@ -163,8 +163,8 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
 
           {/* Newsletter */}
           <div className="lg:col-span-4">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">Release dispatch</h3>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">Release dispatch</h3>
+            <p className="mt-4 text-sm leading-relaxed text-stone">
               Monthly notes on Chronos benchmarks, elasticity models and new connectors. No spam.
             </p>
             <form onSubmit={handleSubmit} className="mt-4" noValidate>
@@ -173,8 +173,8 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
               </label>
               <div
                 className={cn(
-                  'flex items-center gap-2 rounded-full border bg-obsidian p-1.5 pl-4 transition-colors focus-within:border-teal',
-                  status === 'error' ? 'border-amber' : 'border-white/10'
+                  'flex items-center gap-2 rounded-full border bg-paper-raised p-1.5 pl-4 transition-colors focus-within:border-accent',
+                  status === 'error' ? 'border-ink' : 'border-ink/10'
                 )}
               >
                 <input
@@ -189,11 +189,11 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
                     if (status !== 'idle') setStatus('idle');
                   }}
                   placeholder="you@company.com"
-                  className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-stone focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent-deep"
                 >
                   Join
                   <ArrowRight className="h-4 w-4" />
@@ -201,10 +201,10 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
               </div>
               <div id="newsletter-status" aria-live="polite" className="mt-2 min-h-[1.25rem]">
                 {status === 'error' ? (
-                  <p className="font-mono text-xs text-amber-bright">Please enter a valid work email.</p>
+                  <p className="font-mono text-xs text-ink">Please enter a valid work email.</p>
                 ) : null}
                 {status === 'subscribed' ? (
-                  <p className="inline-flex items-center gap-1.5 font-mono text-xs text-teal-bright">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-xs text-accent">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     You’re on the list (demo — nothing was sent).
                   </p>
@@ -215,7 +215,7 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/5 py-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-ink/5 py-6 text-xs text-stone sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} SANKET Predictive Systems · Operational beta</p>
           <p className="font-mono text-[11px]">Multi-tenant RLS · Conformal P10/P50/P90 · WCAG 2.1 AA</p>
           <button
@@ -225,7 +225,7 @@ export function Footer({ onSoundCue, onOpenLegal, onOpenBetaModal }: FooterProps
               scrollTo(0);
             }}
             data-cursor="TOP"
-            className="group inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+            className="group inline-flex items-center gap-2 rounded-full border border-ink/10 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
           >
             BACK TO TOP
             <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />

@@ -23,7 +23,7 @@ function VerticalMotif({ v }: { v: VerticalConfig }) {
     case 'apparel':
       return (
         <div className="flex items-center gap-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">Size-curve fill</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">Size-curve fill</span>
           <div className="flex gap-1.5">
             {[
               ['XS', 72],
@@ -33,7 +33,7 @@ function VerticalMotif({ v }: { v: VerticalConfig }) {
               ['XL', 88],
             ].map(([s, f]) => (
               <div key={s} className="flex flex-col items-center gap-1">
-                <div className="relative h-8 w-5 overflow-hidden rounded-[4px] bg-slate-800">
+                <div className="relative h-8 w-5 overflow-hidden rounded-[4px] bg-ink/10">
                   <motion.div
                     className="absolute inset-x-0 bottom-0 rounded-[4px]"
                     style={{ backgroundColor: v.uiHex }}
@@ -42,7 +42,7 @@ function VerticalMotif({ v }: { v: VerticalConfig }) {
                     transition={{ duration: 1, ease: EASE }}
                   />
                 </div>
-                <span className="font-mono text-[9px] text-slate-400">{s}</span>
+                <span className="font-mono text-[9px] text-stone">{s}</span>
               </div>
             ))}
           </div>
@@ -50,9 +50,9 @@ function VerticalMotif({ v }: { v: VerticalConfig }) {
       );
     case 'electronics':
       return (
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
+        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-stone">
           <span>Launch window</span>
-          <div className="relative h-1.5 w-40 overflow-hidden rounded-full bg-slate-800">
+          <div className="relative h-1.5 w-40 overflow-hidden rounded-full bg-ink/10">
             <motion.div
               className="absolute inset-y-0 left-0 rounded-full"
               style={{ backgroundColor: v.uiHex }}
@@ -61,31 +61,31 @@ function VerticalMotif({ v }: { v: VerticalConfig }) {
               transition={{ duration: 1.2, ease: EASE }}
             />
           </div>
-          <span className="text-white">L+5 / 16 wks</span>
+          <span className="text-ink">L+5 / 16 wks</span>
         </div>
       );
     case 'pharma':
       return (
         <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.16em]">
-          <span className="flex items-center gap-2 text-slate-400">
+          <span className="flex items-center gap-2 text-stone">
             Lane now
-            <span className="rounded-md border border-teal/40 bg-teal/10 px-2 py-0.5 text-teal-bright">4.4 °C</span>
+            <span className="rounded-md border border-accent/40 bg-accent/10 px-2 py-0.5 text-accent">4.4 °C</span>
           </span>
-          <span className="flex items-center gap-1.5 text-slate-400">
-            <ShieldCheck className="h-3.5 w-3.5 text-teal-bright" /> Part 11 hash chain verified
+          <span className="flex items-center gap-1.5 text-stone">
+            <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Part 11 hash chain verified
           </span>
         </div>
       );
     case 'agriculture':
       return (
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
+        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-stone">
           <span>Monsoon index</span>
           <div className="flex h-8 items-end gap-[3px]">
             {[3, 5, 8, 12, 18, 22, 19, 14, 9, 6, 4, 3].map((h, i) => (
               <motion.span
                 key={i}
                 className="w-1.5 rounded-t-[2px]"
-                style={{ backgroundColor: i >= 4 && i <= 7 ? v.uiHex : '#334155' }}
+                style={{ backgroundColor: i >= 4 && i <= 7 ? v.uiHex : '#63676F' }}
                 initial={{ height: 0 }}
                 animate={{ height: h * 1.4 }}
                 transition={{ duration: 0.8, ease: EASE, delay: i * 0.04 }}
@@ -96,12 +96,12 @@ function VerticalMotif({ v }: { v: VerticalConfig }) {
       );
     case 'hardware':
       return (
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-300">
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
           {['Factory', 'Regional hub', 'Dealer'].map((n, i) => (
             <span key={n} className="flex items-center gap-2">
-              <span className="rounded-md border border-slate-700 bg-obsidian px-2 py-1">{n}</span>
+              <span className="rounded-md border border-ink/15 bg-paper-raised px-2 py-1">{n}</span>
               {i < 2 ? (
-                <span className="relative h-px w-8 overflow-hidden bg-slate-700">
+                <span className="relative h-px w-8 overflow-hidden bg-ink/15">
                   <span
                     className="scan-x absolute inset-y-0 w-2"
                     style={{ backgroundColor: v.uiHex }}
@@ -191,7 +191,7 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
                 onKeyDown={(e) => onTabKey(e, idx)}
                 className={cn(
                   'relative inline-flex shrink-0 items-center gap-2.5 rounded-full border px-5 py-3 text-sm font-medium transition-colors duration-300',
-                  selected ? 'border-white/20 text-white' : 'border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-100'
+                  selected ? 'border-ink/20 text-ink' : 'border-ink/10 text-stone hover:border-ink/20 hover:text-ink'
                 )}
               >
                 {selected ? (
@@ -204,7 +204,7 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
                 ) : null}
                 <Icon className="relative h-4 w-4" style={{ color: selected ? item.uiHex : undefined }} />
                 <span className="relative">{item.name}</span>
-                <span className="relative font-mono text-[10px] text-slate-400">0{idx + 1}</span>
+                <span className="relative font-mono text-[10px] text-stone">0{idx + 1}</span>
               </button>
             );
           })}
@@ -244,27 +244,27 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
                   >
                     {v.name}
                   </span>
-                  <h3 className="mt-5 font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                  <h3 className="mt-5 font-heading text-2xl font-semibold leading-tight text-ink sm:text-3xl">
                     {v.tagline}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">{v.description}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">{v.description}</p>
                 </div>
 
                 <dl className="grid grid-cols-3 gap-3">
                   {v.kpis.map((kpi) => (
-                    <div key={kpi.label} className="flex flex-col-reverse rounded-2xl border border-slate-800/90 bg-void/70 p-3.5">
+                    <div key={kpi.label} className="flex flex-col-reverse rounded-2xl border border-ink/10 bg-paper/70 p-3.5">
                       <dt className="mt-1.5">
-                        <span className="block text-[11px] font-medium leading-snug text-slate-200">{kpi.label}</span>
-                        <span className="mt-0.5 block font-mono text-[10px] text-slate-400">{kpi.delta}</span>
+                        <span className="block text-[11px] font-medium leading-snug text-ink">{kpi.label}</span>
+                        <span className="mt-0.5 block font-mono text-[10px] text-stone">{kpi.delta}</span>
                       </dt>
-                      <dd className="font-heading text-xl font-semibold text-white sm:text-2xl">{kpi.value}</dd>
+                      <dd className="font-heading text-xl font-semibold text-ink sm:text-2xl">{kpi.value}</dd>
                     </div>
                   ))}
                 </dl>
 
                 <ul className="space-y-2.5">
                   {v.capabilities.map((cap) => (
-                    <li key={cap} className="flex items-start gap-2.5 text-sm text-slate-300">
+                    <li key={cap} className="flex items-start gap-2.5 text-sm text-ink-soft">
                       <span
                         className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
                         style={{ backgroundColor: `${v.uiHex}22` }}
@@ -279,13 +279,13 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
 
               {/* Signature visual */}
               <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
-                <div className="rounded-2xl border border-slate-800/90 p-4 sm:p-5" style={{ backgroundColor: '#070B12' }}>
+                <div className="rounded-2xl border border-ink/10 p-4 sm:p-5" style={{ backgroundColor: '#F5F3EE' }}>
                   <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h4 className="font-heading text-sm font-semibold text-white">{v.chartTitle}</h4>
-                      <p className="mt-0.5 font-mono text-[10px] text-slate-400">{v.motif}</p>
+                      <h4 className="font-heading text-sm font-semibold text-ink">{v.chartTitle}</h4>
+                      <p className="mt-0.5 font-mono text-[10px] text-stone">{v.motif}</p>
                     </div>
-                    <div role="group" aria-label="Chart view" className="inline-flex rounded-lg border border-slate-800 bg-void/70 p-0.5">
+                    <div role="group" aria-label="Chart view" className="inline-flex rounded-lg border border-ink/10 bg-paper/70 p-0.5">
                       {(
                         [
                           { id: 'chart', label: 'Chart', icon: LineChartIcon },
@@ -299,7 +299,7 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
                           onClick={() => setView(b.id)}
                           className={cn(
                             'inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[10px]',
-                            view === b.id ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+                            view === b.id ? 'bg-ink/10 text-ink' : 'text-stone hover:text-ink'
                           )}
                         >
                           <b.icon className="h-3 w-3" />
@@ -309,7 +309,7 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
                     </div>
                   </div>
 
-                  <ul className="mb-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-slate-300">
+                  <ul className="mb-2 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-ink-soft">
                     <li className="flex items-center gap-2">
                       {v.chartType === 'harvest' || v.chartType === 'echelon' ? (
                         <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: v.accentHex }} />
@@ -335,17 +335,17 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
                     <div className="max-h-[300px] overflow-auto" data-lenis-prevent>
                       <table className="w-full text-left font-mono text-xs">
                         <caption className="sr-only">{v.chartTitle}</caption>
-                        <thead className="text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                        <thead className="text-[10px] uppercase tracking-[0.14em] text-stone">
                           <tr>
                             <th scope="col" className="px-3 py-2">Period</th>
                             <th scope="col" className="px-3 py-2 text-right">{v.primaryLabel}</th>
                             <th scope="col" className="px-3 py-2 text-right">{v.secondaryLabel}</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/70 text-slate-200">
+                        <tbody className="divide-y divide-ink/10 text-ink">
                           {v.chartData.map((d) => (
                             <tr key={d.label}>
-                              <th scope="row" className="px-3 py-2 font-normal text-slate-400">{d.label}</th>
+                              <th scope="row" className="px-3 py-2 font-normal text-stone">{d.label}</th>
                               <td className="tabular-nums px-3 py-2 text-right">{d.primary.toLocaleString()}</td>
                               <td className="tabular-nums px-3 py-2 text-right">{d.secondary.toLocaleString()}</td>
                             </tr>
@@ -354,15 +354,15 @@ export function VerticalsSection({ onSoundCue }: { onSoundCue: () => void }) {
                       </table>
                     </div>
                   )}
-                  <p className="mt-2 text-right font-mono text-[10px] text-slate-400">Illustrative benchmark data</p>
+                  <p className="mt-2 text-right font-mono text-[10px] text-stone">Illustrative benchmark data</p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/80 bg-void/60 px-4 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-paper/60 px-4 py-3.5">
                   <VerticalMotif v={v} />
                 </div>
 
                 {v.auditNote ? (
-                  <p className="flex items-center gap-2.5 rounded-xl border border-teal/30 bg-teal/[0.07] px-4 py-3 font-mono text-[11px] text-teal-bright">
+                  <p className="flex items-center gap-2.5 rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 font-mono text-[11px] text-accent">
                     <ShieldCheck className="h-4 w-4 shrink-0" />
                     {v.auditNote}
                   </p>

@@ -7,15 +7,15 @@ import { cn } from '@/utils/cn';
 type Accent = 'blue' | 'teal' | 'amber';
 
 const ACCENT_TEXT: Record<Accent, string> = {
-  blue: 'text-electric-bright',
-  teal: 'text-teal-bright',
-  amber: 'text-amber-bright',
+  blue: 'text-accent',
+  teal: 'text-accent',
+  amber: 'text-ink',
 };
 
 const ACCENT_BAR: Record<Accent, string> = {
-  blue: 'from-electric-bright',
-  teal: 'from-teal-bright',
-  amber: 'from-amber-bright',
+  blue: 'from-accent',
+  teal: 'from-accent',
+  amber: 'from-ink',
 };
 
 interface SectionHeaderProps {
@@ -64,14 +64,14 @@ export function SectionHeader({
             viewport={{ once: true }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           />
-          <span className="eyebrow text-slate-400">{eyebrow}</span>
+          <span className="eyebrow text-stone">{eyebrow}</span>
         </div>
 
         <SplitReveal
           as="h2"
           id={id}
           text={title}
-          className="mt-5 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.6rem]"
+          className="mt-5 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.6rem]"
         />
 
         {description ? (
@@ -80,7 +80,7 @@ export function SectionHeader({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
+            className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg"
           >
             {description}
           </motion.div>

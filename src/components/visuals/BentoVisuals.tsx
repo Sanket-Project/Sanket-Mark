@@ -20,15 +20,15 @@ const draw = (delay = 0, duration = 1.6) => ({
 
 function EnsembleVisual() {
   const streams = [
-    { d: 'M0 40 C60 20, 90 70, 150 60 S230 90, 260 110', c: '#60A5FA', label: 'CHRONOS', y: 34 },
-    { d: 'M0 110 C50 120, 110 90, 160 105 S220 112, 260 110', c: '#2DD4BF', label: 'DEEPAR', y: 104 },
-    { d: 'M0 180 C70 190, 100 140, 160 150 S225 120, 260 110', c: '#FBBF24', label: 'LIGHTGBM', y: 174 },
+    { d: 'M0 40 C60 20, 90 70, 150 60 S230 90, 260 110', c: '#0F6B5F', label: 'CHRONOS', y: 34 },
+    { d: 'M0 110 C50 120, 110 90, 160 105 S220 112, 260 110', c: '#0F6B5F', label: 'DEEPAR', y: 104 },
+    { d: 'M0 180 C70 190, 100 140, 160 150 S225 120, 260 110', c: '#15181D', label: 'LIGHTGBM', y: 174 },
   ];
   return (
     <svg viewBox="0 0 560 220" className="h-full w-full" fill="none">
       {streams.map((s, i) => (
         <g key={s.label}>
-          <text x="4" y={s.y - 10} fill="#94A3B8" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="2">
+          <text x="4" y={s.y - 10} fill="#63676F" fontSize="10" fontFamily="JetBrains Mono" letterSpacing="2">
             {s.label}
           </text>
           <motion.path d={s.d} stroke={s.c} strokeWidth="2" strokeLinecap="round" {...draw(i * 0.15)} />
@@ -40,15 +40,15 @@ function EnsembleVisual() {
         cx="262"
         cy="110"
         r="14"
-        fill="#04060A"
-        stroke="#F8FAFC"
+        fill="#F5F3EE"
+        stroke="#15181D"
         strokeWidth="1.5"
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: EASE, delay: 0.9 }}
       />
-      <circle cx="262" cy="110" r="4" fill="#2DD4BF" />
+      <circle cx="262" cy="110" r="4" fill="#0F6B5F" />
       {/* Calibrated output band */}
       <motion.path
         d="M276 110 C340 96, 400 70, 460 78 S530 60, 556 56 L556 150 C530 146, 500 150, 460 142 S340 124, 276 110 Z"
@@ -60,16 +60,16 @@ function EnsembleVisual() {
       />
       <motion.path
         d="M276 110 C340 108, 400 104, 460 110 S530 102, 556 103"
-        stroke="#2DD4BF"
+        stroke="#0F6B5F"
         strokeWidth="2"
         {...draw(1.2, 1.2)}
       />
-      <text x="470" y="46" fill="#94A3B8" fontSize="10" fontFamily="JetBrains Mono">P90</text>
-      <text x="470" y="170" fill="#94A3B8" fontSize="10" fontFamily="JetBrains Mono">P10</text>
+      <text x="470" y="46" fill="#63676F" fontSize="10" fontFamily="JetBrains Mono">P90</text>
+      <text x="470" y="170" fill="#63676F" fontSize="10" fontFamily="JetBrains Mono">P10</text>
       <defs>
         <linearGradient id="ens-band" x1="276" y1="0" x2="556" y2="0" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#11A898" stopOpacity="0.05" />
-          <stop offset="1" stopColor="#11A898" stopOpacity="0.28" />
+          <stop stopColor="#0F6B5F" stopOpacity="0.05" />
+          <stop offset="1" stopColor="#0F6B5F" stopOpacity="0.28" />
         </linearGradient>
       </defs>
     </svg>
@@ -92,7 +92,7 @@ function VectorsVisual() {
             y1="80"
             x2={p.x}
             y2={p.y}
-            stroke="#2DD4BF"
+            stroke="#0F6B5F"
             strokeOpacity="0.45"
             strokeWidth="1"
             {...draw(0.4 + i * 0.03, 0.8)}
@@ -105,16 +105,16 @@ function VectorsVisual() {
           cx={p.x}
           cy={p.y}
           r={p.near ? 3.2 : 2}
-          fill={p.near ? '#2DD4BF' : '#475569'}
+          fill={p.near ? '#0F6B5F' : '#63676F'}
           initial={{ opacity: 0, scale: 0 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: i * 0.015 }}
         />
       ))}
-      <circle cx="200" cy="80" r="16" stroke="#FBBF24" strokeOpacity="0.5" className="animate-pulse-ring origin-center [transform-box:fill-box]" />
-      <circle cx="200" cy="80" r="6" fill="#FBBF24" />
-      <text x="214" y="70" fill="#FBBF24" fontSize="10" fontFamily="JetBrains Mono">NEW SKU · 0 sales</text>
+      <circle cx="200" cy="80" r="16" stroke="#15181D" strokeOpacity="0.5" className="animate-pulse-ring origin-center [transform-box:fill-box]" />
+      <circle cx="200" cy="80" r="6" fill="#15181D" />
+      <text x="214" y="70" fill="#15181D" fontSize="10" fontFamily="JetBrains Mono">NEW SKU · 0 sales</text>
     </svg>
   );
 }
@@ -128,18 +128,18 @@ function RadarVisual() {
   ];
   return (
     <div className="relative mx-auto aspect-square h-full max-h-[160px]">
-      <div className="absolute inset-0 rounded-full border border-amber/25" />
-      <div className="absolute inset-[18%] rounded-full border border-amber/15" />
-      <div className="absolute inset-[36%] rounded-full border border-amber/10" />
+      <div className="absolute inset-0 rounded-full border border-ink/25" />
+      <div className="absolute inset-[18%] rounded-full border border-ink/15" />
+      <div className="absolute inset-[36%] rounded-full border border-ink/10" />
       <div
         className="absolute inset-0 animate-radar-sweep rounded-full"
-        style={{ background: 'conic-gradient(from 0deg, rgba(251,191,36,0.35), transparent 22%, transparent)' }}
+        style={{ background: 'conic-gradient(from 0deg, rgba(21, 24, 29, 0.35), transparent 22%, transparent)' }}
       />
       <svg viewBox="0 0 160 160" className="absolute inset-0 h-full w-full">
         {blips.map((b, i) => (
           <g key={b.l}>
-            <circle cx={b.x} cy={b.y} r="3" fill="#FBBF24" className="blip" style={{ animationDelay: `${i * 0.6}s` }} />
-            <text x={b.x + 6} y={b.y + 3} fill="#CBD5E1" fontSize="8" fontFamily="JetBrains Mono">
+            <circle cx={b.x} cy={b.y} r="3" fill="#15181D" className="blip" style={{ animationDelay: `${i * 0.6}s` }} />
+            <text x={b.x + 6} y={b.y + 3} fill="#15181D" fontSize="8" fontFamily="JetBrains Mono">
               {b.l}
             </text>
           </g>
@@ -167,8 +167,8 @@ function TenantsVisual() {
           transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
           className={
             r.you
-              ? 'flex items-center justify-between rounded-md border border-electric/40 bg-electric/10 px-2.5 py-1.5 text-electric-bright'
-              : 'flex items-center justify-between rounded-md border border-slate-800 bg-[repeating-linear-gradient(135deg,rgba(148,163,184,0.08)_0_4px,transparent_4px_8px)] px-2.5 py-1.5 text-slate-500'
+              ? 'flex items-center justify-between rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1.5 text-accent'
+              : 'flex items-center justify-between rounded-md border border-ink/10 bg-[repeating-linear-gradient(135deg,rgba(21,24,29,0.08)_0_4px,transparent_4px_8px)] px-2.5 py-1.5 text-stone'
           }
         >
           <span>{r.you ? r.tenant : '•••••••'}</span>
@@ -185,11 +185,11 @@ function SawtoothVisual() {
     'M0 30 L90 120 L90 30 L170 112 L170 36 L260 126 L260 30 L340 116 L340 34 L430 124 L430 30 L520 118';
   return (
     <svg viewBox="0 0 520 160" className="h-full w-full" fill="none">
-      <line x1="0" y1="132" x2="520" y2="132" stroke="#D97706" strokeDasharray="4 6" strokeOpacity="0.8" />
-      <text x="4" y="150" fill="#94A3B8" fontSize="10" fontFamily="JetBrains Mono">SAFETY STOCK</text>
-      <line x1="0" y1="96" x2="520" y2="96" stroke="#64748B" strokeOpacity="0.5" />
-      <text x="430" y="90" fill="#94A3B8" fontSize="10" fontFamily="JetBrains Mono">REORDER PT</text>
-      <motion.path d={d} stroke="#2DD4BF" strokeWidth="2" strokeLinejoin="round" {...draw(0, 2.2)} />
+      <line x1="0" y1="132" x2="520" y2="132" stroke="#15181D" strokeDasharray="4 6" strokeOpacity="0.8" />
+      <text x="4" y="150" fill="#63676F" fontSize="10" fontFamily="JetBrains Mono">SAFETY STOCK</text>
+      <line x1="0" y1="96" x2="520" y2="96" stroke="#63676F" strokeOpacity="0.5" />
+      <text x="430" y="90" fill="#63676F" fontSize="10" fontFamily="JetBrains Mono">REORDER PT</text>
+      <motion.path d={d} stroke="#0F6B5F" strokeWidth="2" strokeLinejoin="round" {...draw(0, 2.2)} />
       {[90, 170, 260, 340, 430].map((x, i) => (
         <motion.g
           key={x}
@@ -198,8 +198,8 @@ function SawtoothVisual() {
           viewport={{ once: true }}
           transition={{ delay: 0.4 + i * 0.3 }}
         >
-          <circle cx={x} cy="30" r="3.5" fill="#F8FAFC" />
-          <text x={x - 10} y="18" fill="#CBD5E1" fontSize="9" fontFamily="JetBrains Mono">PO</text>
+          <circle cx={x} cy="30" r="3.5" fill="#15181D" />
+          <text x={x - 10} y="18" fill="#15181D" fontSize="9" fontFamily="JetBrains Mono">PO</text>
         </motion.g>
       ))}
     </svg>
@@ -219,12 +219,12 @@ function LedgerVisual() {
           transition={{ duration: 0.7, ease: EASE, delay: i * 0.18 }}
           className="flex min-w-0 flex-1 items-center gap-2"
         >
-          <div className="min-w-0 flex-1 rounded-lg border border-teal/30 bg-teal/5 p-2 font-mono text-[9px] leading-tight">
-            <div className="text-slate-400">BLOCK {i + 1}</div>
-            <div className="truncate text-teal-bright">{h}…</div>
-            <div className="mt-1 text-slate-300">✓ signed</div>
+          <div className="min-w-0 flex-1 rounded-lg border border-accent/30 bg-accent/5 p-2 font-mono text-[9px] leading-tight">
+            <div className="text-stone">BLOCK {i + 1}</div>
+            <div className="truncate text-accent">{h}…</div>
+            <div className="mt-1 text-ink-soft">✓ signed</div>
           </div>
-          {i < blocks.length - 1 ? <span className="h-px w-3 shrink-0 bg-teal/50" /> : null}
+          {i < blocks.length - 1 ? <span className="h-px w-3 shrink-0 bg-accent/50" /> : null}
         </motion.div>
       ))}
     </div>

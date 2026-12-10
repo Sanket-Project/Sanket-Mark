@@ -28,8 +28,8 @@ function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolea
         )}
       >
         {[...items, ...items].map((name, i) => (
-          <span key={`${name}-${i}`} className="inline-flex items-center gap-3 whitespace-nowrap font-heading text-lg text-slate-300 sm:text-2xl">
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-electric-bright to-teal-bright" />
+          <span key={`${name}-${i}`} className="inline-flex items-center gap-3 whitespace-nowrap font-heading text-lg text-ink-soft sm:text-2xl">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             {name}
           </span>
         ))}
@@ -56,17 +56,17 @@ export function MetricsSection() {
           accent="teal"
         />
 
-        <Reveal stagger={0.1} className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-slate-800/80 bg-slate-800/80 md:grid-cols-3">
+        <Reveal stagger={0.1} className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-ink/10 bg-ink/10 md:grid-cols-3">
           {headline.map((m, i) => (
-            <RevealItem key={m.label} className="relative flex flex-col justify-between gap-10 bg-void p-7 sm:p-10">
-              <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400">0{i + 1}</span>
+            <RevealItem key={m.label} className="relative flex flex-col justify-between gap-10 bg-paper p-7 sm:p-10">
+              <span className="font-mono text-[10px] tracking-[0.2em] text-stone">0{i + 1}</span>
               <div>
-                <p className="font-heading text-[clamp(3.5rem,8vw,6.5rem)] font-semibold leading-none tracking-tight text-white">
+                <p className="font-heading text-[clamp(3.5rem,8vw,6.5rem)] font-semibold leading-none tracking-tight text-ink">
                   <AnimatedCounter value={m.value} suffix={m.suffix} decimals={m.decimals ?? 0} duration={2} />
                 </p>
-                <h3 className="mt-4 font-heading text-base font-semibold text-teal-bright">{m.label}</h3>
-                <p className="mt-1 text-sm text-slate-400">{m.sublabel}</p>
-                <div aria-hidden="true" className="mt-6 h-px w-full bg-slate-800">
+                <h3 className="mt-4 font-heading text-base font-semibold text-accent">{m.label}</h3>
+                <p className="mt-1 text-sm text-stone">{m.sublabel}</p>
+                <div aria-hidden="true" className="mt-6 h-px w-full bg-ink/10">
                   <motion.div
                     className="h-px origin-left bg-sanket-line"
                     initial={{ scaleX: 0 }}
@@ -82,12 +82,12 @@ export function MetricsSection() {
 
         <Reveal className="mt-4 grid gap-4 sm:grid-cols-2">
           {secondary.map((m) => (
-            <div key={m.label} className="flex items-center justify-between gap-6 rounded-2xl border border-slate-800/80 bg-obsidian/50 px-6 py-5">
+            <div key={m.label} className="flex items-center justify-between gap-6 rounded-2xl border border-ink/10 bg-paper-raised/50 px-6 py-5">
               <div>
-                <h3 className="font-heading text-sm font-semibold text-white">{m.label}</h3>
-                <p className="mt-0.5 text-xs text-slate-400">{m.sublabel}</p>
+                <h3 className="font-heading text-sm font-semibold text-ink">{m.label}</h3>
+                <p className="mt-0.5 text-xs text-stone">{m.sublabel}</p>
               </div>
-              <p className="font-heading text-3xl font-semibold text-white">
+              <p className="font-heading text-3xl font-semibold text-ink">
                 <AnimatedCounter value={m.value} suffix={m.suffix} decimals={m.decimals ?? 0} />
               </p>
             </div>
@@ -95,15 +95,15 @@ export function MetricsSection() {
         </Reveal>
 
         <div className="mt-16">
-          <p className="eyebrow text-center text-slate-400">Connectors &amp; signal sources</p>
+          <p className="eyebrow text-center text-stone">Connectors &amp; signal sources</p>
           <ul className="sr-only">
             {[...CONNECTORS_A, ...CONNECTORS_B].map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <div className="mt-6 border-y border-slate-800/80">
+          <div className="mt-6 border-y border-ink/10">
             <Marquee items={CONNECTORS_A} />
-            <div className="h-px bg-slate-800/80" />
+            <div className="h-px bg-ink/10" />
             <Marquee items={CONNECTORS_B} reverse />
           </div>
         </div>

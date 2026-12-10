@@ -130,7 +130,7 @@ export function ProblemSolutionSection({ onSoundCue }: { onSoundCue: () => void 
         {/* Interactive split stage */}
         <div
           ref={stageRef}
-          className="relative mt-14 h-[380px] select-none overflow-hidden rounded-[28px] border border-slate-800/80 bg-obsidian/60 sm:h-[460px]"
+          className="relative mt-14 h-[380px] select-none overflow-hidden rounded-[28px] border border-ink/10 bg-paper-raised/60 sm:h-[460px]"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -147,29 +147,29 @@ export function ProblemSolutionSection({ onSoundCue }: { onSoundCue: () => void 
 
           {/* Corner labels */}
           <div className="pointer-events-none absolute left-4 top-4 sm:left-6 sm:top-6">
-            <p className="font-mono text-[10px] tracking-[0.22em] text-amber-bright">LEGACY STACK</p>
-            <p className="mt-1 font-heading text-lg font-semibold text-white sm:text-2xl">Bullwhip chaos</p>
-            <p className="mt-1 font-mono text-[11px] text-slate-300">MAPE 28–42% · static point forecasts</p>
+            <p className="font-mono text-[10px] tracking-[0.22em] text-ink">LEGACY STACK</p>
+            <p className="mt-1 font-heading text-lg font-semibold text-ink sm:text-2xl">Bullwhip chaos</p>
+            <p className="mt-1 font-mono text-[11px] text-ink-soft">MAPE 28–42% · static point forecasts</p>
           </div>
           <div className="pointer-events-none absolute right-4 top-4 text-right sm:right-6 sm:top-6">
-            <p className="font-mono text-[10px] tracking-[0.22em] text-teal-bright">SANKET CORE</p>
-            <p className="mt-1 font-heading text-lg font-semibold text-white sm:text-2xl">Calibrated clarity</p>
-            <p className="mt-1 font-mono text-[11px] text-slate-300">94.2% conformal coverage · P10/P50/P90</p>
+            <p className="font-mono text-[10px] tracking-[0.22em] text-accent">SANKET CORE</p>
+            <p className="mt-1 font-heading text-lg font-semibold text-ink sm:text-2xl">Calibrated clarity</p>
+            <p className="mt-1 font-mono text-[11px] text-ink-soft">94.2% conformal coverage · P10/P50/P90</p>
           </div>
-          <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-4 font-mono text-[10px] text-slate-300 sm:flex sm:left-6">
-            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-red-400" /> Factory orders</span>
-            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-amber-200/70" /> Retail demand</span>
+          <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-4 font-mono text-[10px] text-ink-soft sm:flex sm:left-6">
+            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-accent" /> Factory orders</span>
+            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-ink/70" /> Retail demand</span>
           </div>
-          <div className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-4 font-mono text-[10px] text-slate-300 sm:flex sm:right-6">
-            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-teal-bright" /> P50 forecast</span>
-            <span className="flex items-center gap-1.5"><span className="h-2 w-4 rounded-sm bg-teal/25" /> P10–P90</span>
-            <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-slate-200" /> Actuals</span>
+          <div className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-4 font-mono text-[10px] text-ink-soft sm:flex sm:right-6">
+            <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-accent" /> P50 forecast</span>
+            <span className="flex items-center gap-1.5"><span className="h-2 w-4 rounded-sm bg-accent/25" /> P10–P90</span>
+            <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-stone/50" /> Actuals</span>
           </div>
 
           {/* Divider + accessible slider handle */}
           <div
             ref={dividerRef}
-            className="absolute inset-y-0 z-10 w-px bg-gradient-to-b from-transparent via-white/80 to-transparent"
+            className="absolute inset-y-0 z-10 w-px bg-gradient-to-b from-transparent via-ink/80 to-transparent"
             style={{ left: `${initialPct}%` }}
           >
             <div
@@ -182,7 +182,7 @@ export function ProblemSolutionSection({ onSoundCue }: { onSoundCue: () => void 
               aria-valuenow={initialPct}
               aria-valuetext={`${initialPct}% legacy view, ${100 - initialPct}% SANKET view`}
               onKeyDown={onKeyDown}
-              className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-void/80 text-white shadow-[0_0_40px_rgba(45,212,191,0.35)] backdrop-blur-md transition-transform hover:scale-110"
+              className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/30 bg-paper/80 text-ink shadow-[0_0_40px_rgba(15,107,95,0.35)] backdrop-blur-md transition-transform hover:scale-110"
             >
               <GripVertical className="h-5 w-5" />
             </div>
@@ -190,34 +190,34 @@ export function ProblemSolutionSection({ onSoundCue }: { onSoundCue: () => void 
         </div>
 
         {/* Before → after ledger */}
-        <Reveal stagger={0.1} className="mt-14 divide-y divide-slate-800/80 border-y border-slate-800/80">
+        <Reveal stagger={0.1} className="mt-14 divide-y divide-ink/10 border-y border-ink/10">
           {SHIFTS.map((row, i) => (
             <RevealItem
               key={row.from}
               className="group grid gap-6 py-7 md:grid-cols-[3rem_1fr_auto_1fr] md:items-start md:gap-8"
             >
-              <span className="font-mono text-xs text-slate-400">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-mono text-xs text-stone">{String(i + 1).padStart(2, '0')}</span>
               <div>
-                <span className="inline-block rounded-full border border-amber/30 bg-amber/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-bright">
+                <span className="inline-block rounded-full border border-ink/30 bg-ink/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
                   {row.fromTag}
                 </span>
-                <h3 className="mt-3 font-heading text-lg font-semibold text-slate-300 line-through decoration-amber/50 decoration-1">
+                <h3 className="mt-3 font-heading text-lg font-semibold text-ink-soft line-through decoration-ink/50 decoration-1">
                   {row.from}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{row.fromDetail}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone">{row.fromDetail}</p>
               </div>
               <motion.span
                 aria-hidden="true"
-                className="hidden h-10 w-10 items-center justify-center rounded-full border border-slate-700 text-slate-400 transition-colors duration-300 group-hover:border-teal/60 group-hover:text-teal-bright md:flex"
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-stone transition-colors duration-300 group-hover:border-accent/60 group-hover:text-accent md:flex"
               >
                 <ArrowRight className="h-4 w-4" />
               </motion.span>
               <div>
-                <span className="inline-block rounded-full border border-teal/30 bg-teal/10 px-2.5 py-0.5 font-mono text-[10px] text-teal-bright">
+                <span className="inline-block rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] text-accent">
                   {row.toTag}
                 </span>
-                <h3 className="mt-3 font-heading text-lg font-semibold text-white">{row.to}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{row.toDetail}</p>
+                <h3 className="mt-3 font-heading text-lg font-semibold text-ink">{row.to}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{row.toDetail}</p>
               </div>
             </RevealItem>
           ))}

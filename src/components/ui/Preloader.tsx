@@ -97,12 +97,12 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
           role="status"
           aria-live="polite"
           aria-label="Loading SANKET experience"
-          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-void px-6 py-8 sm:px-12 sm:py-10"
+          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-paper px-6 py-8 sm:px-12 sm:py-10"
           initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
           exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
           transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.24em] text-slate-400">
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.24em] text-stone">
             <span>Sanket // Predictive Supply Chain</span>
             <span className="hidden sm:inline">Operational Beta</span>
           </div>
@@ -120,7 +120,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
                 initial={{ y: '110%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-                className="font-display text-3xl font-bold tracking-[0.3em] text-white sm:text-5xl"
+                className="font-display text-3xl font-bold tracking-[0.3em] text-ink sm:text-5xl"
               >
                 SANKET
               </motion.p>
@@ -130,11 +130,11 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
           <div>
             <span
               ref={counterRef}
-              className="block font-display text-6xl font-extralight leading-none text-white sm:text-8xl"
+              className="block font-display text-6xl font-extralight leading-none text-ink sm:text-8xl"
             >
               000
             </span>
-            <div className="mt-5 h-px w-full bg-slate-800">
+            <div className="mt-5 h-px w-full bg-ink/10">
               <div
                 ref={barRef}
                 className="h-px w-full origin-left bg-sanket-line"
@@ -142,7 +142,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
               />
             </div>
             {/* Fixed single-line slot: changing status copy must never reflow the layout. */}
-            <p className="mt-3 h-4 overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[11px] uppercase leading-4 tracking-[0.2em] text-teal-bright">
+            <p className="mt-3 h-4 overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[11px] uppercase leading-4 tracking-[0.2em] text-accent">
               {STATUS[statusIdx]}
               <span className="ml-1 animate-blink-caret">_</span>
             </p>

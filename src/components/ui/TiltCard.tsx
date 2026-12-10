@@ -23,7 +23,7 @@ const SPRING = { stiffness: 180, damping: 20, mass: 0.5 };
 export function TiltCard({
   children,
   className,
-  glowColor = 'rgba(59, 130, 246, 0.18)',
+  glowColor = 'rgba(15, 107, 95, 0.18)',
   cursorTag = 'INSPECT',
   intensity = 7,
   as = 'div',

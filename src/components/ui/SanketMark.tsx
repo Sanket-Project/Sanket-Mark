@@ -13,9 +13,9 @@ export function SanketMark({ className, mono = false }: { className?: string; mo
       />
       {mono ? null : (
         <>
-          <circle cx="44" cy="19.5" r="4.5" fill="#3B82F6" />
-          <circle cx="32" cy="31" r="4.5" fill="#14B8A6" />
-          <circle cx="20" cy="42.5" r="4.5" fill="#F59E0B" />
+          <circle cx="44" cy="19.5" r="4.5" fill="#0F6B5F" />
+          <circle cx="32" cy="31" r="4.5" fill="#0F6B5F" />
+          <circle cx="20" cy="42.5" r="4.5" fill="#15181D" />
           <defs>
             <linearGradient
               id={`s-grad-${gid}`}
@@ -25,9 +25,9 @@ export function SanketMark({ className, mono = false }: { className?: string; mo
               y2="48"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor="#3B82F6" />
-              <stop offset="0.5" stopColor="#14B8A6" />
-              <stop offset="1" stopColor="#F59E0B" />
+              <stop stopColor="#0F6B5F" />
+              <stop offset="0.5" stopColor="#0F6B5F" />
+              <stop offset="1" stopColor="#0F6B5F" />
             </linearGradient>
           </defs>
         </>

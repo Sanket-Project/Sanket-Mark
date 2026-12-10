@@ -40,14 +40,14 @@ export function LegalModal({ docId, onClose }: { docId: LegalDocId; onClose: () 
     <Modal open={Boolean(docId)} onClose={onClose} labelledBy="legal-modal-title" closeLabel="Close document">
       {doc ? (
         <>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-electric/35 bg-electric/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-electric-bright">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-accent">
             <ShieldCheck className="h-3.5 w-3.5" />
             {doc.badge}
           </span>
-          <h2 id="legal-modal-title" className="mt-4 pr-10 font-display text-xl font-semibold text-white">
+          <h2 id="legal-modal-title" className="mt-4 pr-10 font-display text-xl font-semibold text-ink">
             {doc.title}
           </h2>
-          <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+          <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
             {doc.body.map((p) => (
               <p key={p}>{p}</p>
             ))}

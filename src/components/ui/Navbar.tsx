@@ -113,7 +113,7 @@ export function Navbar({
             className={cn(
               'relative z-10 flex items-center justify-between rounded-full py-2 pl-3 pr-2 transition-[background-color,border-color,box-shadow] duration-500 sm:pl-4',
               scrolled || mobileOpen
-                ? 'glass-panel glass-blur shadow-[0_18px_50px_-20px_rgba(0,0,0,0.8)]'
+                ? 'glass-panel glass-blur shadow-[0_18px_50px_-20px_rgba(21,24,29,0.28)]'
                 : 'border border-transparent bg-transparent',
             )}
           >
@@ -124,11 +124,11 @@ export function Navbar({
               aria-label="SANKET — back to top"
               data-cursor="TOP"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-obsidian/80 transition-transform duration-500 group-hover:rotate-[-12deg]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-paper-raised/80 transition-transform duration-500 group-hover:rotate-[-12deg]">
                 <SanketMark className="h-5 w-5" />
               </span>
-              <span className="font-display text-[15px] font-bold tracking-[0.18em] text-white">SANKET</span>
-              <span className="hidden rounded-full border border-teal/30 px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-teal-bright sm:inline">
+              <span className="font-display text-[15px] font-bold tracking-[0.18em] text-ink">SANKET</span>
+              <span className="hidden rounded-full border border-accent/30 px-2 py-0.5 font-mono text-[9px] tracking-[0.16em] text-accent sm:inline">
                 BETA
               </span>
             </a>
@@ -142,7 +142,7 @@ export function Navbar({
                     {isActive ? (
                       <motion.span
                         layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.06]"
+                        className="absolute inset-0 rounded-full border border-ink/10 bg-ink/[0.06]"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     ) : null}
@@ -153,7 +153,7 @@ export function Navbar({
                       aria-current={isActive ? 'location' : undefined}
                       className={cn(
                         'relative block rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300',
-                        isActive ? 'text-white' : 'text-slate-300 hover:text-white',
+                        isActive ? 'text-ink' : 'text-ink-soft hover:text-ink',
                       )}
                     >
                       {item.label}
@@ -164,12 +164,12 @@ export function Navbar({
             </ul>
 
             <div className="flex items-center gap-2">
-              <span className="hidden items-center gap-2 rounded-full border border-teal/25 bg-teal/5 px-3 py-1.5 xl:flex">
+              <span className="hidden items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-3 py-1.5 xl:flex">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-bright opacity-70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-teal-bright" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.14em] text-teal-bright">
+                <span className="font-mono text-[10px] tracking-[0.14em] text-accent">
                   7 STREAMS LIVE
                 </span>
               </span>
@@ -181,10 +181,10 @@ export function Navbar({
                 aria-label={soundEnabled ? 'Mute interface sounds' : 'Turn on interface sounds'}
                 title={soundEnabled ? 'Sound on' : 'Sound off'}
                 data-cursor={soundEnabled ? 'MUTE' : 'SOUND'}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-obsidian/70 text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-paper-raised/70 text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
               >
                 {soundEnabled ? (
-                  <Volume2 className="h-4 w-4 text-teal-bright" />
+                  <Volume2 className="h-4 w-4 text-accent" />
                 ) : (
                   <VolumeX className="h-4 w-4" />
                 )}
@@ -212,7 +212,7 @@ export function Navbar({
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-obsidian/80 text-slate-100 lg:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-paper-raised/80 text-ink lg:hidden"
               >
                 {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
@@ -233,10 +233,10 @@ export function Navbar({
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-void/95 px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper/95 px-6 pb-10 pt-28 lg:hidden"
           >
             <div
-              className="aurora pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-electric/25"
+              className="aurora pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-accent/10"
               aria-hidden="true"
             />
             <ul className="relative space-y-1">
@@ -253,9 +253,9 @@ export function Navbar({
                       onSoundCue();
                       setMobileOpen(false);
                     }}
-                    className="flex items-baseline gap-4 border-b border-white/5 py-4 font-display text-3xl font-semibold text-white sm:text-4xl"
+                    className="flex items-baseline gap-4 border-b border-ink/5 py-4 font-display text-3xl font-semibold text-ink sm:text-4xl"
                   >
-                    <span className="font-mono text-xs text-slate-400">0{i + 1}</span>
+                    <span className="font-mono text-xs text-stone">0{i + 1}</span>
                     {item.label}
                   </a>
                 </motion.li>
@@ -273,12 +273,12 @@ export function Navbar({
                   setMobileOpen(false);
                   onOpenBetaModal('scale');
                 }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-teal-600 px-5 py-4 text-sm font-semibold text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-4 text-sm font-semibold text-paper hover:bg-accent-deep"
               >
                 Request beta access
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <p className="mt-4 text-center font-mono text-[10px] tracking-[0.16em] text-slate-400">
+              <p className="mt-4 text-center font-mono text-[10px] tracking-[0.16em] text-stone">
                 PREDICT · OPTIMIZE · DELIVER
               </p>
             </motion.div>

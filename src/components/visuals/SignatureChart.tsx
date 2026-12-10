@@ -5,9 +5,9 @@ import type { VerticalConfig } from '@/data/sanketData';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const SURFACE = '#070B12';
-const GRID = 'rgba(148,163,184,0.10)';
-const AXIS_TEXT = '#94A3B8';
+const SURFACE = '#F5F3EE';
+const GRID = 'rgba(21, 24, 29, 0.10)';
+const AXIS_TEXT = '#63676F';
 
 function useElementWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -148,7 +148,7 @@ export function SignatureChart({ vertical }: { vertical: VerticalConfig }) {
               <rect x={m.left} y={geo.y(8)} width={geo.innerW} height={geo.y(2) - geo.y(8)} fill={vertical.accentHex} fillOpacity={0.07} />
               {[8, 2].map((t) => (
                 <g key={t}>
-                  <line x1={m.left} x2={width - m.right} y1={geo.y(t)} y2={geo.y(t)} stroke={t === 8 ? '#D97706' : '#64748B'} strokeDasharray="4 5" />
+                  <line x1={m.left} x2={width - m.right} y1={geo.y(t)} y2={geo.y(t)} stroke={t === 8 ? '#15181D' : '#63676F'} strokeDasharray="4 5" />
                   <text x={width - m.right} y={geo.y(t) - 6} textAnchor="end" fill={AXIS_TEXT} fontSize="10" fontFamily="JetBrains Mono">
                     {t === 8 ? '8.0 °C MAX' : '2.0 °C MIN'}
                   </text>
@@ -230,7 +230,7 @@ export function SignatureChart({ vertical }: { vertical: VerticalConfig }) {
             <g>
               <circle cx={geo.x(4)} cy={geo.y(data[4].primary)} r={6} fill={SURFACE} />
               <circle cx={geo.x(4)} cy={geo.y(data[4].primary)} r={4} fill={vertical.accentHex} />
-              <text x={geo.x(4) + 10} y={geo.y(data[4].primary) - 10} fill="#E2E8F0" fontSize="10" fontFamily="JetBrains Mono">
+              <text x={geo.x(4) + 10} y={geo.y(data[4].primary) - 10} fill="#15181D" fontSize="10" fontFamily="JetBrains Mono">
                 {data[4].primary} °C · alert raised 4 h early
               </text>
             </g>
@@ -246,7 +246,7 @@ export function SignatureChart({ vertical }: { vertical: VerticalConfig }) {
           {/* Crosshair */}
           {activePoint && active !== null ? (
             <g pointerEvents="none">
-              <line x1={geo.x(active)} x2={geo.x(active)} y1={m.top} y2={geo.y(0)} stroke="rgba(248,250,252,0.35)" />
+              <line x1={geo.x(active)} x2={geo.x(active)} y1={m.top} y2={geo.y(0)} stroke="rgba(21, 24, 29, 0.35)" />
               {!isBars ? (
                 <>
                   <circle cx={geo.x(active)} cy={geo.y(activePoint.primary)} r={6} fill={SURFACE} />
@@ -281,28 +281,28 @@ export function SignatureChart({ vertical }: { vertical: VerticalConfig }) {
             top: 12,
           }}
         >
-          <div className="mb-1.5 text-[10px] uppercase tracking-[0.2em] text-slate-400">{activePoint.label}</div>
+          <div className="mb-1.5 text-[10px] uppercase tracking-[0.2em] text-stone">{activePoint.label}</div>
           <div className="flex items-center justify-between gap-5">
-            <span className="flex items-center gap-2 text-slate-400">
+            <span className="flex items-center gap-2 text-stone">
               <span className="h-0 w-3.5 border-t-2" style={{ borderColor: vertical.accentHex }} />
               {vertical.primaryLabel}
             </span>
-            <span className="font-semibold text-white">{fmt(activePoint.primary, unit)}</span>
+            <span className="font-semibold text-ink">{fmt(activePoint.primary, unit)}</span>
           </div>
           {activePoint.lower !== undefined && activePoint.upper !== undefined && !isCold ? (
             <div className="mt-1 flex items-center justify-between gap-5">
-              <span className="pl-[22px] text-slate-400">P10–P90</span>
-              <span className="text-slate-200">
+              <span className="pl-[22px] text-stone">P10–P90</span>
+              <span className="text-ink">
                 {Math.round(activePoint.lower).toLocaleString()}–{Math.round(activePoint.upper).toLocaleString()}
               </span>
             </div>
           ) : null}
           <div className="mt-1 flex items-center justify-between gap-5">
-            <span className="flex items-center gap-2 text-slate-400">
+            <span className="flex items-center gap-2 text-stone">
               <span className="h-0 w-3.5 border-t-2 border-dashed" style={{ borderColor: vertical.secondaryHex }} />
               {vertical.secondaryLabel}
             </span>
-            <span className="font-semibold text-white">{fmt(activePoint.secondary, unit)}</span>
+            <span className="font-semibold text-ink">{fmt(activePoint.secondary, unit)}</span>
           </div>
         </div>
       ) : null}

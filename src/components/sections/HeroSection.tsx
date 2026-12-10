@@ -13,7 +13,7 @@ import { cn } from '@/utils/cn';
 const SupplyChainGlobe3D = lazy(() => import('@/components/three/SupplyChainGlobe3D'));
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const HEADLINE_GRADIENT = 'linear-gradient(100deg, #93C5FD 0%, #2DD4BF 55%, #FBBF24 100%)';
+const HEADLINE_GRADIENT = 'linear-gradient(100deg, #0F6B5F 0%, #0F6B5F 100%)';
 
 interface HeroSectionProps {
   introDone: boolean;
@@ -26,19 +26,19 @@ function GlobeFallbackVisual() {
   return (
     <div aria-hidden="true" className="relative flex h-full w-full items-center justify-center">
       <div className="relative aspect-square w-[min(78vw,520px)]">
-        <div className="absolute inset-0 rounded-full bg-gradient-radial from-electric/25 via-teal/10 to-transparent" />
-        <div className="absolute inset-[6%] rounded-full border border-electric/25" />
-        <div className="absolute inset-[16%] rounded-full border border-dashed border-teal/30" />
+        <div className="absolute inset-0 rounded-full bg-gradient-radial from-accent/25 via-accent/10 to-transparent" />
+        <div className="absolute inset-[6%] rounded-full border border-accent/25" />
+        <div className="absolute inset-[16%] rounded-full border border-dashed border-accent/30" />
         <svg viewBox="0 0 240 240" className="relative h-full w-full" fill="none">
-          <circle cx="120" cy="120" r="100" stroke="#3B82F6" strokeOpacity="0.3" />
-          <ellipse cx="120" cy="120" rx="100" ry="40" stroke="#14B8A6" strokeOpacity="0.35" />
-          <ellipse cx="120" cy="120" rx="46" ry="100" stroke="#60A5FA" strokeOpacity="0.28" />
-          <path d="M58 98 Q112 44 156 74 T178 146" stroke="#2DD4BF" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="4 4" />
-          <path d="M70 160 Q120 190 176 140" stroke="#FBBF24" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="3 5" />
-          <circle cx="58" cy="98" r="4" fill="#3B82F6" />
-          <circle cx="156" cy="74" r="4.5" fill="#2DD4BF" />
-          <circle cx="178" cy="146" r="4" fill="#F59E0B" />
-          <circle cx="70" cy="160" r="3.5" fill="#FBBF24" />
+          <circle cx="120" cy="120" r="100" stroke="#0F6B5F" strokeOpacity="0.3" />
+          <ellipse cx="120" cy="120" rx="100" ry="40" stroke="#0F6B5F" strokeOpacity="0.35" />
+          <ellipse cx="120" cy="120" rx="46" ry="100" stroke="#0F6B5F" strokeOpacity="0.28" />
+          <path d="M58 98 Q112 44 156 74 T178 146" stroke="#0F6B5F" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="4 4" />
+          <path d="M70 160 Q120 190 176 140" stroke="#15181D" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="3 5" />
+          <circle cx="58" cy="98" r="4" fill="#0F6B5F" />
+          <circle cx="156" cy="74" r="4.5" fill="#0F6B5F" />
+          <circle cx="178" cy="146" r="4" fill="#15181D" />
+          <circle cx="70" cy="160" r="3.5" fill="#15181D" />
         </svg>
       </div>
     </div>
@@ -113,10 +113,10 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
     >
       {/* Aurora backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="aurora animate-aurora-drift left-[-10%] top-[-20%] h-[60vh] w-[60vw] bg-electric/25" />
-        <div className="aurora animate-aurora-drift right-[-15%] top-[10%] h-[55vh] w-[45vw] bg-teal/20 [animation-delay:-7s]" />
-        <div className="aurora animate-aurora-drift bottom-[-25%] left-[30%] h-[45vh] w-[40vw] bg-amber/10 [animation-delay:-14s]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-void to-transparent" />
+        <div className="aurora animate-aurora-drift left-[-10%] top-[-20%] h-[60vh] w-[60vw] bg-accent/10" />
+        <div className="aurora animate-aurora-drift right-[-15%] top-[10%] h-[55vh] w-[45vw] bg-accent/[0.07] [animation-delay:-7s]" />
+        <div className="aurora animate-aurora-drift bottom-[-25%] left-[30%] h-[45vh] w-[40vw] bg-ink/[0.04] [animation-delay:-14s]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper to-transparent" />
       </div>
 
       {/* Full-bleed globe — right-weighted on desktop, centred behind copy on mobile */}
@@ -155,19 +155,19 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
       >
         <motion.div
           {...reveal(0.05)}
-          className="mb-8 inline-flex w-fit items-center gap-3 rounded-full border border-slate-700/70 bg-obsidian/70 py-1.5 pl-1.5 pr-4 backdrop-blur-md"
+          className="mb-8 inline-flex w-fit items-center gap-3 rounded-full border border-ink/15 bg-paper-raised/70 py-1.5 pl-1.5 pr-4 backdrop-blur-md"
         >
-          <span className="rounded-full bg-teal/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.18em] text-teal-bright">
+          <span className="rounded-full bg-accent/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.18em] text-accent">
             BETA
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-300">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">
             Predictive supply chain intelligence · 5 industries
           </span>
         </motion.div>
 
         <h1
           id="hero-title"
-          className="font-display text-[clamp(3rem,11vw,9.5rem)] leading-[0.92] tracking-[-0.045em] text-white"
+          className="font-display text-[clamp(3rem,11vw,9.5rem)] leading-[0.92] tracking-[-0.045em] text-ink"
         >
           <ProximityText text="Predict." play={introDone} delay={0.1} className="block" />
           <ProximityText
@@ -181,9 +181,9 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
         </h1>
 
         <div className="mt-10 grid max-w-3xl gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
-          <motion.p {...settle(0.6)} className="text-lg leading-relaxed text-slate-300 sm:text-xl">
+          <motion.p {...settle(0.6)} className="text-lg leading-relaxed text-ink-soft sm:text-xl">
             From volatile demand to precise supply chain decisions.{' '}
-            <span className="text-white">SANKET</span> fuses a 5-stage ML ensemble, live external
+            <span className="text-ink">SANKET</span> fuses a 5-stage ML ensemble, live external
             signals and causal optimization into one calm, probabilistic control plane.
           </motion.p>
         </div>
@@ -208,7 +208,7 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
             onClick={() => go('pipeline')}
           >
             See how it works
-            <ArrowDownRight className="h-4 w-4 text-teal-bright" />
+            <ArrowDownRight className="h-4 w-4 text-accent" />
           </MagneticButton>
           <button
             type="button"
@@ -216,7 +216,7 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
               onSoundCue();
               onOpenBetaModal('enterprise');
             }}
-            className="group inline-flex items-center gap-1.5 px-2 py-2 font-mono text-xs uppercase tracking-[0.16em] text-slate-300 transition-colors hover:text-teal-bright"
+            className="group inline-flex items-center gap-1.5 px-2 py-2 font-mono text-xs uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-accent"
           >
             Request beta access
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -225,15 +225,15 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
 
         <motion.dl
           {...reveal(1.05)}
-          className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-slate-800/80 pt-6"
+          className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-ink/10 pt-6"
         >
           {[
-            { k: 'Ensemble stages', v: '5', tone: 'text-white' },
-            { k: 'Zero-shot SKU vectors', v: '768-d', tone: 'text-teal-bright' },
-            { k: 'Tenant-isolated tables', v: '31+', tone: 'text-amber-bright' },
+            { k: 'Ensemble stages', v: '5', tone: 'text-ink' },
+            { k: 'Zero-shot SKU vectors', v: '768-d', tone: 'text-accent' },
+            { k: 'Tenant-isolated tables', v: '31+', tone: 'text-ink' },
           ].map((s) => (
             <div key={s.k} className="flex flex-col-reverse">
-              <dt className="mt-1 text-xs text-slate-400">{s.k}</dt>
+              <dt className="mt-1 text-xs text-stone">{s.k}</dt>
               <dd className={cn('font-heading text-2xl font-semibold sm:text-3xl', s.tone)}>{s.v}</dd>
             </div>
           ))}
@@ -247,22 +247,22 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
         className="glass-panel glass-blur absolute bottom-28 right-8 z-10 hidden w-72 rounded-2xl p-4 xl:block"
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-[0.2em] text-slate-300">ENSEMBLE WEIGHTS</span>
-          <span className="flex items-center gap-1.5 font-mono text-[10px] text-teal-bright">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-bright" /> LIVE
+          <span className="font-mono text-[10px] tracking-[0.2em] text-ink-soft">ENSEMBLE WEIGHTS</span>
+          <span className="flex items-center gap-1.5 font-mono text-[10px] text-accent">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> LIVE
           </span>
         </div>
         {[
-          { name: 'Chronos-T5', w: 36, c: 'bg-electric-bright' },
-          { name: 'DeepAR', w: 34, c: 'bg-teal-bright' },
-          { name: 'LightGBM', w: 30, c: 'bg-amber-bright' },
+          { name: 'Chronos-T5', w: 36, c: 'bg-accent' },
+          { name: 'DeepAR', w: 34, c: 'bg-accent' },
+          { name: 'LightGBM', w: 30, c: 'bg-ink' },
         ].map((m) => (
           <div key={m.name} className="mt-3">
-            <div className="flex justify-between font-mono text-[11px] text-slate-300">
+            <div className="flex justify-between font-mono text-[11px] text-ink-soft">
               <span>{m.name}</span>
-              <span className="text-white">{(m.w / 100).toFixed(2)}</span>
+              <span className="text-ink">{(m.w / 100).toFixed(2)}</span>
             </div>
-            <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-ink/10">
               <motion.div
                 className={cn('h-full rounded-full', m.c)}
                 initial={{ width: 0 }}
@@ -272,9 +272,9 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
             </div>
           </div>
         ))}
-        <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3 font-mono text-[10px] text-slate-400">
+        <div className="mt-4 flex items-center justify-between border-t border-ink/10 pt-3 font-mono text-[10px] text-stone">
           <span>CONFORMAL P90</span>
-          <span className="text-teal-bright">94.2% COVERAGE</span>
+          <span className="text-accent">94.2% COVERAGE</span>
         </div>
       </motion.div>
 
@@ -283,14 +283,14 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
         aria-hidden="true"
         className="absolute bottom-24 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
       >
-        <span className="font-mono text-[10px] tracking-[0.3em] text-slate-400">SCROLL</span>
-        <span className="relative h-10 w-px overflow-hidden bg-slate-700">
-          <span className="scan-y absolute inset-x-0 top-0 h-4 bg-teal-bright" />
+        <span className="font-mono text-[10px] tracking-[0.3em] text-stone">SCROLL</span>
+        <span className="relative h-10 w-px overflow-hidden bg-ink/15">
+          <span className="scan-y absolute inset-x-0 top-0 h-4 bg-accent" />
         </span>
       </div>
 
       {/* Live external-signal ticker */}
-      <div className="marquee relative z-10 border-y border-slate-800/80 bg-obsidian/70 py-3 backdrop-blur-md">
+      <div className="marquee relative z-10 border-y border-ink/10 bg-paper-raised/70 py-3 backdrop-blur-md">
         <p className="sr-only">
           Live signal examples:{' '}
           {SIGNAL_TICKER_ITEMS.map((i) => `${i.source} ${i.metric} ${i.delta}`).join('; ')}
@@ -302,16 +302,16 @@ export function HeroSection({ introDone, onSoundCue, onOpenBetaModal }: HeroSect
                 <span
                   className={cn(
                     'h-1.5 w-1.5 rounded-full',
-                    item.severity === 'teal' && 'bg-teal-bright',
-                    item.severity === 'blue' && 'bg-electric-bright',
-                    item.severity === 'amber' && 'bg-amber-bright'
+                    item.severity === 'teal' && 'bg-accent',
+                    item.severity === 'blue' && 'bg-accent',
+                    item.severity === 'amber' && 'bg-ink'
                   )}
                 />
-                <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-400">
+                <span className="font-mono text-[11px] font-semibold tracking-wider text-stone">
                   {item.source}
                 </span>
-                <span className="text-xs text-slate-200">{item.metric}</span>
-                <span className="font-mono text-[11px] text-white">{item.delta}</span>
+                <span className="text-xs text-ink">{item.metric}</span>
+                <span className="font-mono text-[11px] text-ink">{item.delta}</span>
               </div>
             ))}
           </div>

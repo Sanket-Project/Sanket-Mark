@@ -91,7 +91,7 @@ export function Modal({
         >
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-void/80 backdrop-blur-md"
+            className="absolute inset-0 bg-paper/80 backdrop-blur-md"
             onClick={onClose}
           />
           <motion.div
@@ -114,7 +114,7 @@ export function Modal({
               type="button"
               onClick={onClose}
               aria-label={closeLabel}
-              className="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
+              className="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>

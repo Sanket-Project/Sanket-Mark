@@ -49,7 +49,7 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
       Math.sin(x * 0.11 + t * 3.9 + seed * 3.7) * 0.15;
 
     const drawGrid = () => {
-      ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+      ctx.strokeStyle = 'rgba(21, 24, 29, 0.07)';
       ctx.lineWidth = 1;
       for (let i = 1; i < 6; i++) {
         const y = Math.round((h / 6) * i) + 0.5;
@@ -63,15 +63,15 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
     const drawChaos = (t: number) => {
       const mid = h * 0.52;
       const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, 'rgba(120, 53, 15, 0.22)');
-      grad.addColorStop(1, 'rgba(120, 53, 15, 0.04)');
+      grad.addColorStop(0, 'rgba(21, 24, 29, 0.07)');
+      grad.addColorStop(1, 'rgba(21, 24, 29, 0.02)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
       drawGrid();
 
       // Target safety-stock corridor
       ctx.setLineDash([4, 6]);
-      ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+      ctx.strokeStyle = 'rgba(21, 24, 29, 0.35)';
       ctx.beginPath();
       ctx.moveTo(0, mid - h * 0.16);
       ctx.lineTo(w, mid - h * 0.16);
@@ -82,10 +82,10 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
 
       // Bullwhip: each upstream echelon amplifies variance and lags the signal.
       const echelons = [
-        { amp: 0.06, color: 'rgba(253, 230, 138, 0.55)', lag: 0 },
-        { amp: 0.11, color: 'rgba(251, 191, 36, 0.6)', lag: 0.35 },
-        { amp: 0.18, color: 'rgba(245, 158, 11, 0.7)', lag: 0.7 },
-        { amp: 0.27, color: 'rgba(239, 68, 68, 0.75)', lag: 1.05 },
+        { amp: 0.06, color: 'rgba(21, 24, 29, 0.25)', lag: 0 },
+        { amp: 0.11, color: 'rgba(21, 24, 29, 0.4)', lag: 0.35 },
+        { amp: 0.18, color: 'rgba(21, 24, 29, 0.6)', lag: 0.7 },
+        { amp: 0.27, color: 'rgba(21, 24, 29, 0.9)', lag: 1.05 },
       ];
       const alerts: Array<{ x: number; y: number; over: boolean }> = [];
       echelons.forEach((e, k) => {
@@ -109,20 +109,20 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
         const pulse = (Math.sin(t * 6 + i) + 1) / 2;
         ctx.beginPath();
         ctx.arc(a.x, a.y, 4 + pulse * 7, 0, Math.PI * 2);
-        ctx.strokeStyle = a.over ? `rgba(251,191,36,${0.5 + pulse * 0.4})` : `rgba(248,113,113,${0.5 + pulse * 0.4})`;
+        ctx.strokeStyle = `rgba(21, 24, 29, ${0.35 + pulse * 0.4})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.beginPath();
         ctx.arc(a.x, a.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = a.over ? '#FBBF24' : '#F87171';
+        ctx.fillStyle = a.over ? '#15181D' : '#63676F';
         ctx.fill();
       });
     };
 
     const drawClarity = (t: number) => {
       const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, 'rgba(15, 118, 110, 0.05)');
-      grad.addColorStop(1, 'rgba(29, 78, 216, 0.16)');
+      grad.addColorStop(0, 'rgba(15, 107, 95, 0.02)');
+      grad.addColorStop(1, 'rgba(15, 107, 95, 0.07)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
       drawGrid();
@@ -137,12 +137,12 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
       for (let x = 0; x <= w; x += 6) ctx.lineTo(x, center(x) - half(x));
       for (let x = w; x >= 0; x -= 6) ctx.lineTo(x, center(x) + half(x));
       ctx.closePath();
-      ctx.fillStyle = 'rgba(17, 168, 152, 0.14)';
+      ctx.fillStyle = 'rgba(15, 107, 95, 0.14)';
       ctx.fill();
 
       // Band edges (hairlines)
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(45, 212, 191, 0.35)';
+      ctx.strokeStyle = 'rgba(15, 107, 95, 0.35)';
       for (const sign of [-1, 1]) {
         ctx.beginPath();
         for (let x = 0; x <= w; x += 6) {
@@ -156,9 +156,8 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
       // P50 forecast
       ctx.beginPath();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#2DD4BF';
-      ctx.shadowColor = 'rgba(45,212,191,0.6)';
-      ctx.shadowBlur = 12;
+      ctx.strokeStyle = '#0F6B5F';
+      ctx.shadowBlur = 0;
       for (let x = 0; x <= w; x += 4) {
         const y = center(x);
         if (x === 0) ctx.moveTo(x, y);
@@ -172,11 +171,11 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
         const y = center(x) + Math.sin(x * 1.37) * half(x) * 0.55;
         ctx.beginPath();
         ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#04060A';
+        ctx.fillStyle = '#F5F3EE';
         ctx.fill();
         ctx.beginPath();
         ctx.arc(x, y, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = '#E2E8F0';
+        ctx.fillStyle = '#15181D';
         ctx.fill();
       }
 
@@ -185,8 +184,8 @@ export function ChaosClarityCanvas({ splitRef, className }: ChaosClarityCanvasPr
         const x = ((t * 70 + i * (w / 14)) % (w + 40)) - 20;
         const y = center(x);
         const g = ctx.createRadialGradient(x, y, 0, x, y, 10);
-        g.addColorStop(0, 'rgba(147,197,253,0.95)');
-        g.addColorStop(1, 'rgba(147,197,253,0)');
+        g.addColorStop(0, 'rgba(15, 107, 95, 0.7)');
+        g.addColorStop(1, 'rgba(15, 107, 95, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(x, y, 10, 0, Math.PI * 2);

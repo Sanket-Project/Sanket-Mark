@@ -144,17 +144,17 @@ export function CustomCursor() {
             borderRadius: shape.r,
             border: `1px solid ${
               isLabel
-                ? 'rgba(45, 212, 191, 0.8)'
+                ? 'rgba(15, 107, 95, 0.8)'
                 : mode === 'interactive'
-                  ? 'rgba(248, 250, 252, 0.9)'
-                  : 'rgba(148, 163, 184, 0.45)'
+                  ? 'rgba(21, 24, 29, 0.9)'
+                  : 'rgba(21, 24, 29, 0.45)'
             }`,
             backgroundColor: isLabel
-              ? 'rgba(6, 10, 18, 0.92)'
+              ? 'rgba(245, 243, 238, 0.92)'
               : mode === 'interactive'
-                ? 'rgba(248, 250, 252, 1)'
+                ? 'rgba(245, 243, 238, 1)'
                 : mode === 'text'
-                  ? 'rgba(45, 212, 191, 0.9)'
+                  ? 'rgba(15, 107, 95, 0.9)'
                   : 'transparent',
             mixBlendMode: mode === 'interactive' ? 'difference' : 'normal',
             transform: pressed ? 'scale(0.82)' : 'scale(1)',
@@ -169,11 +169,11 @@ export function CustomCursor() {
         style={{ transform: 'translate3d(-100px, -100px, 0)' }}
       >
         <div
-          className="h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-bright transition-opacity duration-200"
+          className="h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent transition-opacity duration-200"
           style={{ opacity: mode === 'default' ? 1 : 0 }}
         />
         {isLabel ? (
-          <span className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-mono text-[10px] font-medium tracking-[0.2em] text-teal-bright">
+          <span className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-mono text-[10px] font-medium tracking-[0.2em] text-accent">
             {label}
           </span>
         ) : null}

@@ -28,14 +28,14 @@ interface GlobeProps {
 const RADIUS = 2.05;
 
 const HUBS: Array<{ lat: number; lon: number; color: string; name: string }> = [
-  { lat: 19.07, lon: 72.87, color: '#2DD4BF', name: 'Mumbai' },
-  { lat: 51.5, lon: -0.12, color: '#60A5FA', name: 'London' },
-  { lat: 37.77, lon: -122.41, color: '#60A5FA', name: 'San Francisco' },
-  { lat: 1.35, lon: 103.82, color: '#2DD4BF', name: 'Singapore' },
-  { lat: 35.67, lon: 139.65, color: '#93C5FD', name: 'Tokyo' },
-  { lat: 50.11, lon: 8.68, color: '#2DD4BF', name: 'Frankfurt' },
-  { lat: -23.55, lon: -46.63, color: '#FBBF24', name: 'São Paulo' },
-  { lat: 25.2, lon: 55.27, color: '#FBBF24', name: 'Dubai' },
+  { lat: 19.07, lon: 72.87, color: '#0F6B5F', name: 'Mumbai' },
+  { lat: 51.5, lon: -0.12, color: '#0F6B5F', name: 'London' },
+  { lat: 37.77, lon: -122.41, color: '#0F6B5F', name: 'San Francisco' },
+  { lat: 1.35, lon: 103.82, color: '#0F6B5F', name: 'Singapore' },
+  { lat: 35.67, lon: 139.65, color: '#0F6B5F', name: 'Tokyo' },
+  { lat: 50.11, lon: 8.68, color: '#0F6B5F', name: 'Frankfurt' },
+  { lat: -23.55, lon: -46.63, color: '#15181D', name: 'São Paulo' },
+  { lat: 25.2, lon: 55.27, color: '#15181D', name: 'Dubai' },
 ];
 
 const LANES: Array<[number, number]> = [
@@ -76,7 +76,8 @@ const latticeVertex = /* glsl */ `
     float facing = dot(n, normalize(-mv.xyz));
     float twinkle = 0.55 + 0.45 * sin(uTime * (0.8 + aRand * 2.2) + aRand * 60.0);
     vAlpha = smoothstep(-0.25, 0.55, facing) * twinkle;
-    vColor = mix(vec3(0.23, 0.51, 0.96), vec3(0.18, 0.83, 0.75), smoothstep(-1.0, 1.0, position.y / ${RADIUS.toFixed(2)}));
+    // ink → accent (palette), darker marks read on the paper background
+    vColor = mix(vec3(0.082, 0.094, 0.114), vec3(0.059, 0.42, 0.373), smoothstep(-1.0, 1.0, position.y / ${RADIUS.toFixed(2)}));
     gl_PointSize = (1.6 + aRand * 2.6) * uPixelRatio * (6.5 / -mv.z);
     gl_Position = projectionMatrix * mv;
   }
@@ -111,7 +112,7 @@ const atmosphereFragment = /* glsl */ `
   void main() {
     float rim = 1.0 - abs(dot(vNormal, vView));
     float f = pow(rim, 2.6);
-    gl_FragColor = vec4(mix(uInner, uOuter, f), f * 0.85);
+    gl_FragColor = vec4(mix(uInner, uOuter, f), f * 0.3);
   }
 `;
 
@@ -140,7 +141,7 @@ const laneFragment = /* glsl */ `
     float head = fract(uTime * vSpeed + vOffset);
     float d = vT - head;
     float trail = smoothstep(-0.32, 0.0, d) * (1.0 - smoothstep(0.0, 0.012, d));
-    gl_FragColor = vec4(vColor * (0.9 + trail * 1.6), 0.14 + trail * 0.86);
+    gl_FragColor = vec4(vColor, 0.16 + trail * 0.84);
   }
 `;
 
@@ -204,7 +205,7 @@ function NetworkScene({ quality, progressRef }: { quality: GlobeQuality; progres
       uniforms: { uTime: { value: 0 }, uPixelRatio: { value: pixelRatio } },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     /* Atmosphere */
@@ -213,17 +214,17 @@ function NetworkScene({ quality, progressRef }: { quality: GlobeQuality; progres
       vertexShader: atmosphereVertex,
       fragmentShader: atmosphereFragment,
       uniforms: {
-        uInner: { value: new THREE.Color('#1D4ED8') },
-        uOuter: { value: new THREE.Color('#2DD4BF') },
+        uInner: { value: new THREE.Color('#0F6B5F') },
+        uOuter: { value: new THREE.Color('#0F6B5F') },
       },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     /* Occluding core */
     const coreGeo = new THREE.SphereGeometry(RADIUS * 0.985, 40, 40);
-    const coreMat = new THREE.MeshBasicMaterial({ color: '#03060C', transparent: true, opacity: 0.82 });
+    const coreMat = new THREE.MeshBasicMaterial({ color: '#F5F3EE', transparent: true, opacity: 0.82 });
 
     /* Hubs */
     const hubPositions = HUBS.map((h) => latLonToVec3(h.lat, h.lon, RADIUS + 0.02));
@@ -233,7 +234,7 @@ function NetworkScene({ quality, progressRef }: { quality: GlobeQuality; progres
     const pulseMat = new THREE.MeshBasicMaterial({
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       side: THREE.DoubleSide,
       toneMapped: false,
     });
@@ -279,7 +280,7 @@ function NetworkScene({ quality, progressRef }: { quality: GlobeQuality; progres
       uniforms: { uTime: { value: 0 } },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     /* Particles riding the lanes */
@@ -305,7 +306,7 @@ function NetworkScene({ quality, progressRef }: { quality: GlobeQuality; progres
       uniforms: { uPixelRatio: { value: pixelRatio } },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     /* Orbital telemetry rings */
@@ -320,8 +321,8 @@ function NetworkScene({ quality, progressRef }: { quality: GlobeQuality; progres
       return g;
     });
     const ringMats = [
-      new THREE.LineBasicMaterial({ color: '#3B82F6', transparent: true, opacity: 0.32 }),
-      new THREE.LineBasicMaterial({ color: '#14B8A6', transparent: true, opacity: 0.22 }),
+      new THREE.LineBasicMaterial({ color: '#0F6B5F', transparent: true, opacity: 0.32 }),
+      new THREE.LineBasicMaterial({ color: '#0F6B5F', transparent: true, opacity: 0.22 }),
     ];
 
     return {

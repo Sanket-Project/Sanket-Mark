@@ -54,8 +54,8 @@ export function ScrollProgress() {
                 className={cn(
                   'font-mono text-[10px] tracking-[0.2em] transition-all duration-500',
                   isActive
-                    ? 'translate-x-0 text-teal-bright opacity-100'
-                    : 'translate-x-2 text-slate-400 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                    ? 'translate-x-0 text-accent opacity-100'
+                    : 'translate-x-2 text-stone opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
                 )}
               >
                 {String(i + 1).padStart(2, '0')} {s.label}
@@ -63,7 +63,7 @@ export function ScrollProgress() {
               <span
                 className={cn(
                   'block h-px transition-all duration-500 ease-out-expo',
-                  isActive ? 'w-8 bg-teal-bright' : 'w-4 bg-slate-600 group-hover:w-6 group-hover:bg-slate-300'
+                  isActive ? 'w-8 bg-accent' : 'w-4 bg-ink/25 group-hover:w-6 group-hover:bg-stone/50'
                 )}
               />
             </a>

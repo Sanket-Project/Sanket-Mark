@@ -105,7 +105,7 @@ function Experience() {
       <div className="noise-overlay" aria-hidden="true" />
       <CustomCursor />
 
-      <div className="grid-bg relative min-h-screen bg-void text-slate-100">
+      <div className="grid-bg relative min-h-screen bg-paper text-ink">
         <Navbar
           soundEnabled={soundEnabled}
           onToggleSound={toggleSound}

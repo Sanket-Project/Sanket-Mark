@@ -8,9 +8,9 @@ import { BENTO_FEATURES, type BentoFeature } from '@/data/sanketData';
 import { cn } from '@/utils/cn';
 
 const ACCENT = {
-  blue: { glow: 'rgba(59, 130, 246, 0.2)', text: 'text-electric-bright', badge: 'border-electric/30 bg-electric/10 text-electric-bright' },
-  teal: { glow: 'rgba(20, 184, 166, 0.2)', text: 'text-teal-bright', badge: 'border-teal/30 bg-teal/10 text-teal-bright' },
-  amber: { glow: 'rgba(245, 158, 11, 0.18)', text: 'text-amber-bright', badge: 'border-amber/30 bg-amber/10 text-amber-bright' },
+  blue: { glow: 'rgba(15, 107, 95, 0.2)', text: 'text-accent', badge: 'border-accent/30 bg-accent/10 text-accent' },
+  teal: { glow: 'rgba(15, 107, 95, 0.2)', text: 'text-accent', badge: 'border-accent/30 bg-accent/10 text-accent' },
+  amber: { glow: 'rgba(21, 24, 29, 0.18)', text: 'text-ink', badge: 'border-ink/30 bg-ink/10 text-ink' },
 } as const;
 
 function BentoCard({ feature, onSoundCue }: { feature: BentoFeature; onSoundCue: () => void }) {
@@ -39,7 +39,7 @@ function BentoCard({ feature, onSoundCue }: { feature: BentoFeature; onSoundCue:
           </span>
           <div className="text-right">
             <div className={cn('font-heading text-2xl font-semibold', tone.text)}>{feature.metric}</div>
-            <div className="font-mono text-[10px] text-slate-400">{feature.metricLabel}</div>
+            <div className="font-mono text-[10px] text-stone">{feature.metricLabel}</div>
           </div>
         </div>
 
@@ -56,13 +56,13 @@ function BentoCard({ feature, onSoundCue }: { feature: BentoFeature; onSoundCue:
         <div className="mt-auto">
           <h3
             className={cn(
-              'font-heading font-semibold leading-tight text-white',
+              'font-heading font-semibold leading-tight text-ink',
               isHero ? 'text-2xl sm:text-3xl' : 'text-xl'
             )}
           >
             {feature.title}
           </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{feature.summary}</p>
+          <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{feature.summary}</p>
 
           <button
             type="button"
@@ -72,7 +72,7 @@ function BentoCard({ feature, onSoundCue }: { feature: BentoFeature; onSoundCue:
               onSoundCue();
               setSpecOpen((v) => !v);
             }}
-            className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300 transition-colors hover:text-white"
+            className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-ink"
           >
             <Code2 className="h-3.5 w-3.5" />
             {specOpen ? 'Hide spec' : 'View spec'}
@@ -84,14 +84,14 @@ function BentoCard({ feature, onSoundCue }: { feature: BentoFeature; onSoundCue:
       <div
         id={`spec-${feature.id}`}
         className={cn(
-          'absolute inset-x-0 bottom-0 z-20 border-t border-slate-700/60 bg-void/95 p-5 transition-transform duration-500 ease-out-expo sm:p-6',
+          'absolute inset-x-0 bottom-0 z-20 border-t border-ink/15 bg-paper/95 p-5 transition-transform duration-500 ease-out-expo sm:p-6',
           specOpen
             ? 'translate-y-0'
             : 'pointer-events-none translate-y-full [@media(hover:hover)]:group-hover:pointer-events-auto [@media(hover:hover)]:group-hover:translate-y-0'
         )}
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
             Architecture spec
           </span>
           {specOpen ? (
@@ -99,7 +99,7 @@ function BentoCard({ feature, onSoundCue }: { feature: BentoFeature; onSoundCue:
               type="button"
               onClick={() => setSpecOpen(false)}
               aria-label={`Close ${feature.badge} spec`}
-              className="text-slate-400 hover:text-white"
+              className="text-stone hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -112,7 +112,7 @@ function BentoCard({ feature, onSoundCue }: { feature: BentoFeature; onSoundCue:
           {feature.highlights.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-slate-700 bg-obsidian px-2.5 py-0.5 font-mono text-[10px] text-slate-200"
+              className="rounded-full border border-ink/15 bg-paper-raised px-2.5 py-0.5 font-mono text-[10px] text-ink"
             >
               {tag}
             </li>

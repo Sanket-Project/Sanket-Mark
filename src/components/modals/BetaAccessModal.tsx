@@ -78,17 +78,17 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
 
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const fieldClass =
-    'w-full rounded-xl border border-slate-700 bg-void px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-teal focus:outline-none';
+    'w-full rounded-xl border border-ink/15 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-stone focus:border-accent focus:outline-none';
 
   return (
     <Modal open={open} onClose={onClose} labelledBy="beta-modal-title" closeLabel="Close checkout">
       {step !== 'done' ? (
         <>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/35 bg-teal/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-teal-bright">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-accent">
             <ShieldCheck className="h-3.5 w-3.5" />
             {tier.name.toUpperCase()} · {tier.razorpayPlanCode}
           </span>
-          <h2 id="beta-modal-title" className="mt-4 pr-10 font-display text-2xl font-semibold text-white">
+          <h2 id="beta-modal-title" className="mt-4 pr-10 font-display text-2xl font-semibold text-ink">
             Provision your SANKET workspace
           </h2>
 
@@ -99,17 +99,17 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
                 <span
                   className={cn(
                     'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px]',
-                    i < stepIndex && 'border-teal bg-teal/20 text-teal-bright',
-                    i === stepIndex && 'border-white text-white',
-                    i > stepIndex && 'border-slate-700 text-slate-400'
+                    i < stepIndex && 'border-accent bg-accent/20 text-accent',
+                    i === stepIndex && 'border-ink text-ink',
+                    i > stepIndex && 'border-ink/15 text-stone'
                   )}
                 >
                   {i < stepIndex ? '✓' : i + 1}
                 </span>
-                <span className={cn('font-mono text-[10px] uppercase tracking-[0.14em]', i === stepIndex ? 'text-white' : 'text-slate-400')}>
+                <span className={cn('font-mono text-[10px] uppercase tracking-[0.14em]', i === stepIndex ? 'text-ink' : 'text-stone')}>
                   {s.label}
                 </span>
-                {i < STEPS.length - 1 ? <span className="h-px flex-1 bg-slate-800" /> : null}
+                {i < STEPS.length - 1 ? <span className="h-px flex-1 bg-ink/10" /> : null}
               </li>
             ))}
           </ol>
@@ -125,33 +125,33 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
             >
               {step === 'plan' ? (
                 <div>
-                  <dl className="space-y-2.5 rounded-2xl border border-slate-800 bg-void/70 p-4 font-mono text-xs">
+                  <dl className="space-y-2.5 rounded-2xl border border-ink/10 bg-paper/70 p-4 font-mono text-xs">
                     <div className="flex justify-between">
-                      <dt className="text-slate-400">Plan</dt>
-                      <dd className="text-white">{tier.name} · {tier.skuLimit}</dd>
+                      <dt className="text-stone">Plan</dt>
+                      <dd className="text-ink">{tier.name} · {tier.skuLimit}</dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-400">Billing</dt>
-                      <dd className="text-white">
+                      <dt className="text-stone">Billing</dt>
+                      <dd className="text-ink">
                         {formatPlanPrice(monthly, selection.currency)} / mo · {selection.annual ? 'annual' : 'monthly'}
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-400">{selection.annual ? '12-month subtotal' : 'First month'}</dt>
-                      <dd className="text-white">{formatPlanPrice(subtotal, selection.currency)}</dd>
+                      <dt className="text-stone">{selection.annual ? '12-month subtotal' : 'First month'}</dt>
+                      <dd className="text-ink">{formatPlanPrice(subtotal, selection.currency)}</dd>
                     </div>
                     {tax ? (
                       <div className="flex justify-between">
-                        <dt className="text-slate-400">GST (18%)</dt>
-                        <dd className="text-white">{formatPlanPrice(tax, selection.currency)}</dd>
+                        <dt className="text-stone">GST (18%)</dt>
+                        <dd className="text-ink">{formatPlanPrice(tax, selection.currency)}</dd>
                       </div>
                     ) : null}
-                    <div className="flex justify-between border-t border-slate-800 pt-2.5">
-                      <dt className="text-slate-300">Due today</dt>
-                      <dd className="font-semibold text-teal-bright">{formatPlanPrice(0, selection.currency)}</dd>
+                    <div className="flex justify-between border-t border-ink/10 pt-2.5">
+                      <dt className="text-ink-soft">Due today</dt>
+                      <dd className="font-semibold text-accent">{formatPlanPrice(0, selection.currency)}</dd>
                     </div>
                   </dl>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-3 text-xs leading-relaxed text-stone">
                     Beta workspaces are free until approval. The Razorpay mandate only activates once your
                     tenant is provisioned.
                   </p>
@@ -161,7 +161,7 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
                       onSoundCue();
                       setStep('details');
                     }}
-                    className="mt-6 w-full rounded-full bg-gradient-to-r from-blue-600 to-teal-600 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95"
+                    className="mt-6 w-full rounded-full bg-accent py-3 text-sm font-semibold text-paper hover:bg-accent-deep transition-opacity hover:opacity-95"
                   >
                     Continue
                   </button>
@@ -171,26 +171,26 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
               {step === 'details' ? (
                 <form onSubmit={submitDetails} className="space-y-4" noValidate>
                   <div>
-                    <label htmlFor="beta-name" className="mb-1 block font-mono text-[11px] text-slate-400">
+                    <label htmlFor="beta-name" className="mb-1 block font-mono text-[11px] text-stone">
                       Full name &amp; role
                     </label>
                     <input id="beta-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jordan Lee — VP Supply Chain" className={fieldClass} />
                   </div>
                   <div>
-                    <label htmlFor="beta-email" className="mb-1 block font-mono text-[11px] text-slate-400">
+                    <label htmlFor="beta-email" className="mb-1 block font-mono text-[11px] text-stone">
                       Work email
                     </label>
                     <input id="beta-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="jordan@company.com" className={fieldClass} />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="beta-company" className="mb-1 block font-mono text-[11px] text-slate-400">
+                      <label htmlFor="beta-company" className="mb-1 block font-mono text-[11px] text-stone">
                         Company
                       </label>
                       <input id="beta-company" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Acme Retail" className={fieldClass} />
                     </div>
                     <div>
-                      <label htmlFor="beta-vertical" className="mb-1 block font-mono text-[11px] text-slate-400">
+                      <label htmlFor="beta-vertical" className="mb-1 block font-mono text-[11px] text-stone">
                         Primary vertical
                       </label>
                       <select id="beta-vertical" value={vertical} onChange={(e) => setVertical(e.target.value as VerticalId)} className={fieldClass}>
@@ -203,15 +203,15 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
                     </div>
                   </div>
                   {error ? (
-                    <p role="alert" className="font-mono text-xs text-amber-bright">
+                    <p role="alert" className="font-mono text-xs text-ink">
                       {error}
                     </p>
                   ) : null}
                   <div className="flex gap-3 pt-2">
-                    <button type="button" onClick={() => setStep('plan')} className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 px-4 py-3 text-sm text-slate-200 hover:border-slate-500">
+                    <button type="button" onClick={() => setStep('plan')} className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-4 py-3 text-sm text-ink hover:border-ink/25">
                       <ArrowLeft className="h-4 w-4" /> Back
                     </button>
-                    <button type="submit" className="flex-1 rounded-full bg-gradient-to-r from-blue-600 to-teal-600 py-3 text-sm font-semibold text-white hover:opacity-95">
+                    <button type="submit" className="flex-1 rounded-full bg-accent py-3 text-sm font-semibold text-paper hover:bg-accent-deep hover:opacity-95">
                       Review mandate
                     </button>
                   </div>
@@ -220,32 +220,32 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
 
               {step === 'mandate' ? (
                 <div>
-                  <div className="rounded-2xl border border-slate-800 bg-void/70 p-4">
+                  <div className="rounded-2xl border border-ink/10 bg-paper/70 p-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-electric/40 bg-electric/10 text-electric-bright">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accent">
                         <CreditCard className="h-5 w-5" />
                       </span>
                       <div>
-                        <p className="text-sm font-semibold text-white">Razorpay subscription mandate (preview)</p>
-                        <p className="font-mono text-[11px] text-slate-400">
+                        <p className="text-sm font-semibold text-ink">Razorpay subscription mandate (preview)</p>
+                        <p className="font-mono text-[11px] text-stone">
                           {tier.razorpayPlanCode} · {formatPlanPrice(monthly, selection.currency)}/mo after approval
                         </p>
                       </div>
                     </div>
-                    <p className="mt-4 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-4 text-xs leading-relaxed text-stone">
                       This is a simulated checkout for the marketing site — no payment details are collected
                       and nothing is charged or sent. In the product, Razorpay Checkout opens here.
                     </p>
                   </div>
                   <div className="mt-6 flex gap-3">
-                    <button type="button" onClick={() => setStep('details')} className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 px-4 py-3 text-sm text-slate-200 hover:border-slate-500">
+                    <button type="button" onClick={() => setStep('details')} className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-4 py-3 text-sm text-ink hover:border-ink/25">
                       <ArrowLeft className="h-4 w-4" /> Back
                     </button>
                     <button
                       type="button"
                       onClick={authorise}
                       disabled={processing}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-teal-600 py-3 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-70"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-semibold text-paper hover:bg-accent-deep hover:opacity-95 disabled:opacity-70"
                     >
                       {processing ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                       {processing ? 'Provisioning tenant…' : 'Simulate provisioning'}
@@ -262,23 +262,23 @@ export function BetaAccessModal({ open, selection, onClose, onSoundCue, onChimeC
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-teal/40 bg-teal/15 text-teal-bright"
+            className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/40 bg-accent/15 text-accent"
           >
             <CheckCircle2 className="h-8 w-8" />
           </motion.div>
-          <h2 id="beta-modal-title" className="mt-5 font-display text-2xl font-semibold text-white">
+          <h2 id="beta-modal-title" className="mt-5 font-display text-2xl font-semibold text-ink">
             Request logged
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             Thanks{name ? `, ${name.split(/[—-]/)[0].trim()}` : ''}. A {tier.name} workspace brief for{' '}
             {VERTICALS.find((v) => v.id === vertical)?.name ?? vertical}
             {company ? ` at ${company}` : ''} is queued. This demo doesn’t send anything — in production,
-            onboarding details would go to <span className="font-mono text-teal-bright">{email}</span>.
+            onboarding details would go to <span className="font-mono text-accent">{email}</span>.
           </p>
           <button
             type="button"
             onClick={onClose}
-            className="mt-7 rounded-full border border-slate-700 bg-obsidian px-6 py-2.5 text-sm font-semibold text-white hover:border-slate-500"
+            className="mt-7 rounded-full border border-ink/15 bg-paper-raised px-6 py-2.5 text-sm font-semibold text-ink hover:border-ink/25"
           >
             Back to SANKET
           </button>
